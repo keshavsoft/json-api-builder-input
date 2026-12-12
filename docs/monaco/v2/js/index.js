@@ -5,23 +5,19 @@ import specJson from "https://keshavsoft.github.io/json-api-builder-input/json/v
 const templateEditor = new MonacoEditor({
     elementId: 'templateEditorId',
     language: 'json',
-    value: JSON.stringify(specJson)
+    value: JSON.stringify(specJson, null, 2)
 });
 
 const dataEditor = new MonacoEditor({
     elementId: 'dataEditorId',
     language: 'json',
-    value: JSON.stringify(
-        { name: "KeshavSoft" },
-        null, 4)
+    value: JSON.stringify(specJson?.templates, null, 2)
 });
 
 const specEditor = new MonacoEditor({
     elementId: 'specEditorId',
     language: 'json',
-    value: JSON.stringify(
-        { name: "show the result here" },
-        null, 4)
+    value: JSON.stringify(specJson?.snippets, null, 2)
 });
 
 const start = async () => {
