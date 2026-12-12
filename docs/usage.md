@@ -1,36 +1,65 @@
 # Usage guide
 
-## 1. Install the package
+## Install
 
 ```bash
-npm install @keshavsoft/json-api-builder-input
+npm install json-api-builder-input
 ```
 
-## 2. Import the version
+Node.js 20 or later is required.
+
+## Use the current default (V3)
 
 ```js
-import { v1 } from "@keshavsoft/json-api-builder-input";
+import input from "json-api-builder-input";
+
+console.log(input.version); // v3
 ```
 
-## 3. Read the configuration
+The root import is an alias for V3. The object includes the version root and filesystem paths:
 
 ```js
 import fs from "node:fs";
+import input from "json-api-builder-input";
 
-const tree = JSON.parse(fs.readFileSync(v1.treeConfigPath, "utf8"));
-const api = JSON.parse(fs.readFileSync(v1.apiConfigPath, "utf8"));
+const api = JSON.parse(fs.readFileSync(input.apiConfigPath, "utf8"));
+const tree = JSON.parse(fs.readFileSync(input.treeConfigPath, "utf8"));
+const openapi = JSON.parse(fs.readFileSync(input.openApiConfigPath, "utf8"));
 ```
 
-## 4. Supply it to a builder
+V3 also makes the parsed configuration and templates available directly:
 
 ```js
-import createFolders from "json-api-builder-create-folders";
+import input from "json-api-builder-input";
 
-createFolders({
-  tree,
-  outputRoot: "./output"
-});
+const { openapiJson, treeJson } = input.content;
+const { routesJson, endPointsJson } = input.templates;
 ```
 
-The builder remains responsible for its own generation behavior. This package
-only supplies the versioned input assets and their paths.
+## Pin a version
+
+```js
+import v2 from "json-api-builder-input/v2";
+import v3 from "json-api-builder-input/v3";
+```
+
+Use explicit version imports when a consumer must stay on a known input contract, even if the root default advances later.
+
+## Pass inputs to a builder
+
+The input package deliberately does not prescribe a builder function signature. Read the assets or use the parsed V3 content, then pass the values required by your selected builder.
+
+```js
+import input from "json-api-builder-input";
+
+const builderInputs = {
+  apiConfigPath: input.apiConfigPath,
+  treeConfigPath: input.treeConfigPath,
+  openApiConfigPath: input.openApiConfigPath,
+  templates: input.templates
+};
+
+// Supply builderInputs to the builder used by your application.
+```
+
+The builder remains responsible for generation, output paths, file writing, and runtime behavior.

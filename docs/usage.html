@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Usage guide | json-api-builder-input</title><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+:root{--ink:#182230;--muted:#617083;--line:#e4eaf0;--blue:#1769d2;--wash:#f4f8fc}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif;background:#fff}
+header{padding:18px max(24px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{font-weight:750;font-size:19px;color:var(--blue);text-decoration:none}nav{display:flex;gap:18px;flex-wrap:wrap}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+main{max-width:1040px;margin:0 auto;padding:52px 24px 80px}.eyebrow{color:var(--blue);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:12px}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.08;letter-spacing:-.04em;margin:12px 0 18px}h2{font-size:27px;letter-spacing:-.02em;margin:42px 0 12px}h3{margin-top:28px}p{color:#39485a}.lead{font-size:20px;max-width:780px;color:var(--muted)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 42px}.btn{display:inline-block;padding:11px 17px;border:1px solid var(--blue);border-radius:8px;font-weight:650}.primary{background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0}.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}.card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted)}
+pre{overflow:auto;background:#101b2b;color:#e8f0fa;padding:20px;border-radius:10px;font-size:14px}code{background:var(--wash);padding:2px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{width:100%;border-collapse:collapse;margin:20px 0}th,td{text-align:left;border:1px solid var(--line);padding:12px;vertical-align:top}th{background:var(--wash)}
+.callout{background:var(--wash);border-left:4px solid var(--blue);padding:16px 20px;border-radius:5px;margin:24px 0}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted)}ul{padding-left:24px}
+</style></head><body><header><a class="brand" href="./index.html">json-api-builder-input</a><nav><a href="./index.html">Overview</a><a href="./usage.html">Usage</a><a href="./architecture.html">Architecture</a><a href="./versioning.html">Versioning</a><a href="https://www.npmjs.com/package/json-api-builder-input">npm ↗</a><a href="https://github.com/keshavsoft/json-api-builder-input">GitHub ↗</a></nav></header><main><div class="eyebrow">Documentation / Usage</div><h1>Use the input contract</h1><p class="lead">Install the package, import the version you intend to consume, and read the configuration through its public exports.</p>
+<h2>1. Install</h2><pre><code>npm install json-api-builder-input</code></pre><p>Node.js 20 or later is required.</p>
+<h2>2. Import the current default</h2><pre><code>import input from "json-api-builder-input";
+
+console.log(input.version); // "v3"</code></pre><p>The root entry is the V3 alias. You can also select a version explicitly:</p><pre><code>import v2 from "json-api-builder-input/v2";
+import v3 from "json-api-builder-input/v3";</code></pre>
+<h2>3. Read the files</h2><pre><code>import fs from "node:fs";
+import input from "json-api-builder-input";
+
+const api = JSON.parse(fs.readFileSync(input.apiConfigPath, "utf8"));
+const tree = JSON.parse(fs.readFileSync(input.treeConfigPath, "utf8"));
+const openapi = JSON.parse(fs.readFileSync(input.openApiConfigPath, "utf8"));</code></pre>
+<h2>4. Use V3 parsed content and templates</h2><pre><code>import input from "json-api-builder-input";
+
+const { openapiJson, treeJson } = input.content;
+const { routesJson, endPointsJson } = input.templates;</code></pre>
+<h2>5. Hand inputs to your builder</h2><p>Pass only the values your chosen builder requires. The input package does not define or execute a builder function signature.</p><pre><code>const builderInputs = {
+  apiConfigPath: input.apiConfigPath,
+  treeConfigPath: input.treeConfigPath,
+  openApiConfigPath: input.openApiConfigPath,
+  templates: input.templates
+};
+
+// Pass builderInputs to your builder.</code></pre>
+<p><a href="./architecture.html">Next: understand the architecture →</a></p></main><footer>KeshavSoft · MIT License · <a href="https://github.com/keshavsoft/json-api-builder-input">Source on GitHub</a></footer></body></html>

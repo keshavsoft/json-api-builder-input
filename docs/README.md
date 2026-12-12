@@ -1,37 +1,17 @@
-# Input package documentation
+# Documentation
 
-## V1 contract
+Welcome to the documentation for **json-api-builder-input**.
 
-V1 exposes the locations of the versioned input assets:
+This package is the versioned input contract for the KeshavSoft JSON API Builder. It publishes configuration and template assets; it does not execute the builder.
 
-| Export | Meaning |
-|---|---|
-| `version` | Version identifier (`v1`) |
-| `inputRoot` | Root directory for V1 input |
-| `dataRoot` | V1 data directory |
-| `sourceOfTruthRoot` | V1 source-of-truth directory |
-| `apiConfigPath` | Path to `api.json` |
-| `treeConfigPath` | Path to `source-of-truth/tree.json` |
-| `openApiConfigPath` | Path to `source-of-truth/openapi.json` |
+## Start here
 
-The package exports a frozen default V1 object and named path exports from
-`@keshavsoft/json-api-builder-input/v1`. The package root exports it as `v1`.
+- [Overview and quick start](./index.html)
+- [Usage guide](./usage.html)
+- [Architecture and responsibility boundaries](./architecture.html)
+- [Versioning contract](./versioning.html)
 
-## Consumer example
+## Package links
 
-```js
-import fs from "node:fs";
-import { v1 } from "@keshavsoft/json-api-builder-input";
-
-const tree = JSON.parse(
-  fs.readFileSync(v1.treeConfigPath, "utf8")
-);
-```
-
-Pass the parsed configuration to the relevant builder API. The input package
-does not execute builders or generate output itself.
-
-## Validation
-
-Run `npm run test:v1` to verify the package exports and the presence and
-parseability of the V1 JSON input files.
+- [npm package](https://www.npmjs.com/package/json-api-builder-input)
+- [GitHub repository](https://github.com/keshavsoft/json-api-builder-input)

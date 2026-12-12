@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Architecture | json-api-builder-input</title><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+:root{--ink:#182230;--muted:#617083;--line:#e4eaf0;--blue:#1769d2;--wash:#f4f8fc}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif;background:#fff}
+header{padding:18px max(24px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{font-weight:750;font-size:19px;color:var(--blue);text-decoration:none}nav{display:flex;gap:18px;flex-wrap:wrap}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+main{max-width:1040px;margin:0 auto;padding:52px 24px 80px}.eyebrow{color:var(--blue);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:12px}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.08;letter-spacing:-.04em;margin:12px 0 18px}h2{font-size:27px;letter-spacing:-.02em;margin:42px 0 12px}h3{margin-top:28px}p{color:#39485a}.lead{font-size:20px;max-width:780px;color:var(--muted)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 42px}.btn{display:inline-block;padding:11px 17px;border:1px solid var(--blue);border-radius:8px;font-weight:650}.primary{background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0}.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}.card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted)}
+pre{overflow:auto;background:#101b2b;color:#e8f0fa;padding:20px;border-radius:10px;font-size:14px}code{background:var(--wash);padding:2px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{width:100%;border-collapse:collapse;margin:20px 0}th,td{text-align:left;border:1px solid var(--line);padding:12px;vertical-align:top}th{background:var(--wash)}
+.callout{background:var(--wash);border-left:4px solid var(--blue);padding:16px 20px;border-radius:5px;margin:24px 0}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted)}ul{padding-left:24px}
+</style></head><body><header><a class="brand" href="./index.html">json-api-builder-input</a><nav><a href="./index.html">Overview</a><a href="./usage.html">Usage</a><a href="./architecture.html">Architecture</a><a href="./versioning.html">Versioning</a><a href="https://www.npmjs.com/package/json-api-builder-input">npm ↗</a><a href="https://github.com/keshavsoft/json-api-builder-input">GitHub ↗</a></nav></header><main><div class="eyebrow">Documentation / Architecture</div><h1>One clear responsibility</h1><p class="lead">The package is the input distribution layer—not the generator and not the API runtime.</p>
+<h2>Workflow boundary</h2><pre><code>Application / orchestration
+          |
+          v
+     API builder  &lt;-- generation, output paths, file writing
+          |
+          v
+ json-api-builder-input  &lt;-- versioned input assets
+          |
+          +-- api.json
+          +-- data/
+          +-- source-of-truth/tree.json
+          +-- source-of-truth/openapi.json
+          +-- source-of-truth/templates/</code></pre>
+<h2>Why isolate versions?</h2><p>A change to a future contract should not silently alter the files an existing consumer expects. Each version has its own directory and entry module.</p>
+<h2>What this package does not do</h2><ul><li>Generate folders or JavaScript files.</li><li>Execute ESTree templates.</li><li>Create or start an HTTP server.</li><li>Implement CRUD endpoints.</li></ul><div class="callout">Keeping this boundary explicit allows builders to evolve independently from the input assets they consume.</div><p><a href="./versioning.html">Next: review the version contract →</a></p></main><footer>KeshavSoft · MIT License · <a href="https://github.com/keshavsoft/json-api-builder-input">Source on GitHub</a></footer></body></html>
