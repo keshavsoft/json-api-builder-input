@@ -1,0 +1,270 @@
+{
+  "version": "v6",
+  "content": {
+    "openapiJson": {
+      "root": "api",
+      "port": 3000,
+      "routes": {
+        "v1": {
+          "clinics": {
+            "resource": "clinics",
+            "idField": "id",
+            "endpoints": [
+              {
+                "method": "GET",
+                "path": "/",
+                "operation": "list"
+              },
+              {
+                "method": "POST",
+                "path": "/",
+                "operation": "create"
+              },
+              {
+                "method": "GET",
+                "path": "/:id",
+                "operation": "read"
+              },
+              {
+                "method": "PUT",
+                "path": "/:id",
+                "operation": "update"
+              },
+              {
+                "method": "DELETE",
+                "path": "/:id",
+                "operation": "delete"
+              }
+            ],
+            "dataFile": "data/clinics.json"
+          }
+        }
+      },
+      "strategies": {
+        "fs": {
+          "file-sync": {
+            "method": "GET",
+            "path": "/file-sync",
+            "dataFile": "data/players.json"
+          }
+        }
+      }
+    },
+    "treeJson": {
+      "api": {
+        "routes.js": "routesJson",
+        "v1": {
+          "routes.js": "routesJson",
+          "clinics": {
+            "end-points.js": "endPointsJson"
+          }
+        }
+      }
+    }
+  },
+  "templates": {
+    "appJson": {
+      "type": "VariableDeclaration",
+      "kind": "const",
+      "declarations": [
+        {
+          "type": "VariableDeclarator",
+          "id": {
+            "type": "Identifier",
+            "name": "input"
+          },
+          "init": {
+            "type": "ObjectExpression",
+            "properties": [
+              {
+                "type": "Property",
+                "key": {
+                  "type": "Identifier",
+                  "name": "dataRoot"
+                },
+                "value": {
+                  "type": "Literal",
+                  "value": "./data",
+                  "raw": "\"./data\""
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": false,
+                "computed": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "routesJson": {
+      "type": "Program",
+      "sourceType": "module",
+      "body": [
+        {
+          "type": "ImportDeclaration",
+          "specifiers": [
+            {
+              "type": "ImportSpecifier",
+              "imported": {
+                "type": "Identifier",
+                "name": "Hono"
+              },
+              "local": {
+                "type": "Identifier",
+                "name": "Hono"
+              }
+            }
+          ],
+          "source": {
+            "type": "Literal",
+            "value": "hono",
+            "raw": "\"hono\""
+          }
+        },
+        {
+          "type": "VariableDeclaration",
+          "kind": "const",
+          "declarations": [
+            {
+              "type": "VariableDeclarator",
+              "id": {
+                "type": "Identifier",
+                "name": "app"
+              },
+              "init": {
+                "type": "NewExpression",
+                "callee": {
+                  "type": "Identifier",
+                  "name": "Hono"
+                },
+                "arguments": []
+              }
+            }
+          ]
+        },
+        {
+          "type": "ExportDefaultDeclaration",
+          "declaration": {
+            "type": "Identifier",
+            "name": "app"
+          }
+        }
+      ]
+    },
+    "endPointsJson": {
+      "type": "Program",
+      "sourceType": "module",
+      "body": [
+        {
+          "type": "ImportDeclaration",
+          "specifiers": [
+            {
+              "type": "ImportSpecifier",
+              "imported": {
+                "type": "Identifier",
+                "name": "Hono"
+              },
+              "local": {
+                "type": "Identifier",
+                "name": "Hono"
+              }
+            }
+          ],
+          "source": {
+            "type": "Literal",
+            "value": "hono",
+            "raw": "\"hono\""
+          }
+        },
+        {
+          "type": "VariableDeclaration",
+          "kind": "const",
+          "declarations": [
+            {
+              "type": "VariableDeclarator",
+              "id": {
+                "type": "Identifier",
+                "name": "app"
+              },
+              "init": {
+                "type": "NewExpression",
+                "callee": {
+                  "type": "Identifier",
+                  "name": "Hono"
+                },
+                "arguments": []
+              }
+            }
+          ]
+        },
+        {
+          "type": "ExportDefaultDeclaration",
+          "declaration": {
+            "type": "Identifier",
+            "name": "app"
+          }
+        }
+      ]
+    }
+  },
+  "snippets": {
+    "routeImportJson": {
+      "type": "ImportDeclaration",
+      "specifiers": [
+        {
+          "type": "ImportDefaultSpecifier",
+          "local": {
+            "type": "Identifier",
+            "name": "__LOCAL_NAME__"
+          }
+        }
+      ],
+      "source": {
+        "type": "Literal",
+        "value": "__IMPORT_PATH__",
+        "raw": "\"__IMPORT_PATH__\""
+      }
+    },
+    "routeMountJson": {
+      "type": "ExpressionStatement",
+      "expression": {
+        "type": "CallExpression",
+        "callee": {
+          "type": "MemberExpression",
+          "computed": false,
+          "object": {
+            "type": "Identifier",
+            "name": "app"
+          },
+          "property": {
+            "type": "Identifier",
+            "name": "route"
+          }
+        },
+        "arguments": [
+          {
+            "type": "Literal",
+            "value": "__ROUTE_PATH__",
+            "raw": "\"__ROUTE_PATH__\""
+          },
+          {
+            "type": "CallExpression",
+            "callee": {
+              "type": "Identifier",
+              "name": "__LOCAL_NAME__"
+            },
+            "arguments": [
+              {
+                "type": "Identifier",
+                "name": "input"
+              }
+            ],
+            "optional": false
+          }
+        ],
+        "optional": false
+      }
+    }
+  }
+}

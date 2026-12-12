@@ -1,6 +1,6 @@
 {
   "name": "json-api-builder-input",
-  "version": "1.5.1",
+  "version": "1.6.2",
   "description": "Versioned JSON configuration and source templates for KeshavSoft JSON API Builder.",
   "type": "module",
   "main": "./src/index.js",
@@ -21,6 +21,7 @@
   "license": "MIT",
   "author": "KeshavSoft",
   "scripts": {
+    "build:json": "node scripts/sync-latest-json.mjs",
     "test": "node --test",
     "test:v2": "node --test test/v2/index.test.js",
     "test:v3": "node --test test/v3/index.test.js"
