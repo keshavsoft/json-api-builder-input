@@ -1,8 +1,14 @@
 # @keshavsoft/json-api-builder-input
 
-Versioned input package for the KeshavSoft JSON API Builder.
+Versioned input package for KeshavSoft JSON API Builder.
 
-## Structure
+## Purpose
+
+This package publishes the input files consumed by the JSON API Builder. Each
+input version is isolated under `src/vN/`, so future versions can evolve
+without changing earlier versions.
+
+## Repository structure
 
 ```text
 src/
@@ -12,11 +18,27 @@ src/
     api.json
     data/
     source-of-truth/
+      tree.json
+      openapi.json
+      templates/
+docs/
+test/
+  v1/
 ```
 
-The contents of `src/v1/` are copied from the existing
-`json-api-builder-orchestrator/test/v3/input/` folder. The input files are
-preserved without changing their contents.
+## Install
+
+```bash
+npm install @keshavsoft/json-api-builder-input
+```
+
+For local sibling-repository development, add:
+
+```json
+"json-api-builder-input": "file:../json-api-builder-input"
+```
+
+Then run `npm install` in the consuming repository.
 
 ## Usage
 
@@ -25,19 +47,36 @@ import { v1 } from "@keshavsoft/json-api-builder-input";
 
 console.log(v1.inputRoot);
 console.log(v1.dataRoot);
-console.log(v1.sourceOfTruthRoot);
 console.log(v1.apiConfigPath);
 console.log(v1.treeConfigPath);
 console.log(v1.openApiConfigPath);
 ```
 
-Or import the version directly:
+Or import V1 directly:
 
 ```js
 import inputV1 from "@keshavsoft/json-api-builder-input/v1";
 ```
 
-Future input versions should live in separate directories (for example,
-`src/v2/`) and expose their own version-specific paths. V1 should remain
-independent of later versions.
-# json-api-builder-input
+The exported paths point to the installed package's V1 files. Read JSON files
+from those paths with Node's `node:fs` APIs.
+
+## Tests
+
+```bash
+npm test
+```
+
+Or run only the V1 package test:
+
+```bash
+npm run test:v1
+```
+
+## Versioning policy
+
+- Keep each version's input files inside its own `src/vN/` directory.
+- Do not silently change V1 when introducing V2.
+- Expose new versions through `src/index.js` and `package.json` exports.
+- Builders should depend on the package API rather than hard-coded paths into
+  another repository's test directory.
