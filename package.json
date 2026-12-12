@@ -1,0 +1,20 @@
+{
+  "name": "json-api-builder-input",
+  "version": "1.1.1",
+  "description": "Versioned input package for the KeshavSoft JSON API Builder.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "author": "KeshavSoft"
+}
