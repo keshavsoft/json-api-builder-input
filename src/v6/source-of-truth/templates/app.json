@@ -52,6 +52,40 @@
           "type": "VariableDeclarator",
           "id": {
             "type": "Identifier",
+            "name": "input"
+          },
+          "init": {
+            "type": "ObjectExpression",
+            "properties": [
+              {
+                "type": "Property",
+                "key": {
+                  "type": "Identifier",
+                  "name": "dataRoot"
+                },
+                "value": {
+                  "type": "Literal",
+                  "value": "./data",
+                  "raw": "\"./data\""
+                },
+                "kind": "init",
+                "method": false,
+                "shorthand": false,
+                "computed": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "VariableDeclaration",
+      "kind": "const",
+      "declarations": [
+        {
+          "type": "VariableDeclarator",
+          "id": {
+            "type": "Identifier",
             "name": "app"
           },
           "init": {
