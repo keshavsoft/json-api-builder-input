@@ -429,7 +429,7 @@
             "computed": false,
             "object": {
               "type": "Identifier",
-              "name": "app"
+              "name": "routes"
             },
             "property": {
               "type": "Identifier",

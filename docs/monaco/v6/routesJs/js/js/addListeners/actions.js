@@ -31,20 +31,25 @@ const injectImport = ({ ast, localName, importPath, importSnippetTemplate }) => 
 
 const injectMount = ({ ast, localName, routePath, mountSnippetTemplate }) => {
     const mountNode = deepClone(mountSnippetTemplate);
+    mountNode.expression.callee.object.name = "routes";
     mountNode.expression.arguments[0].value = routePath;
     mountNode.expression.arguments[0].raw = JSON.stringify(routePath);
     mountNode.expression.arguments[1].callee.name = localName;
 
-    ast.body = ast.body.filter(node =>
+    const exportDecl = ast.body.find(node => node.type === "ExportDefaultDeclaration");
+    const fnBody = exportDecl.declaration.body.body;
+
+    const filteredBody = fnBody.filter(node =>
         !(node.type === "ExpressionStatement" &&
             node.expression?.type === "CallExpression" &&
-            node.expression.callee?.object?.name === "app" &&
+            node.expression.callee?.object?.name === "routes" &&
             node.expression.callee?.property?.name === "route" &&
             node.expression.arguments?.[0]?.value === routePath)
     );
 
-    const exportIndex = ast.body.findIndex(node => node.type === "ExportDefaultDeclaration");
-    ast.body.splice(exportIndex, 0, mountNode);
+    const returnIndex = filteredBody.findIndex(node => node.type === "ReturnStatement");
+    filteredBody.splice(returnIndex, 0, mountNode);
+    exportDecl.declaration.body.body = filteredBody;
 
     return mountNode;
 };
@@ -67,7 +72,7 @@ export const actions = {
         const fileName = document.getElementById("fileNameInputId").value.trim();
 
         const ast = parse(editors.sourceJs.get(), { ecmaVersion: "latest", sourceType: "module" });
-        const snippets = indexJson.snippets.appjs ?? indexJson.snippets.routes;
+        const snippets = indexJson.snippets.routes;
         const localName = toVariableName(folderName);
         const importPath = `./${folderName}/${fileName}`;
         const routePath = toRoutePath(folderName);
