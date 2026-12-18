@@ -5,7 +5,7 @@ import receiveSuppliedJs from "./receiveSuppliedJs.js";
 
 const start = async () => {
     const suppliedJs = await receiveSuppliedJs();
-    const snippetKey = indexJson.snippets.appjs ? 'appjs' : 'routes';
+    const snippetKey = 'routes';
     const snippets = indexJson.snippets[snippetKey];
     const snippetPaths = {
         importJsonPath: `$.snippets.${snippetKey}.importJson`,
