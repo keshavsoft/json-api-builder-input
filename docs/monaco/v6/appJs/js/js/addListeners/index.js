@@ -1,10 +1,9 @@
-import showSubKeysButton from "./showSubKeysButton.js";
-import renderButtonId from "./renderButtonId.js";
+import bindings from "./bindings.json" with { type: "json" };
+import actions from "./actions.js";
 
-const startFunc = (specBase, editorInstances) => {
-
-    showSubKeysButton(specBase, editorInstances);
-    renderButtonId(editorInstances);
+const startFunc = ({ editors, indexJson, snippetPaths }, container = document.body) => {
+    actions.setContext({ editors, indexJson, snippetPaths });
+    window.ks.domPrimitive.bindings.bindEvents(container, bindings, actions);
 };
 
 export default startFunc;

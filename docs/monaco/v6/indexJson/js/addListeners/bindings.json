@@ -1,0 +1,12 @@
+[
+  {
+    "event": "click",
+    "selector": "#queryJsonPathButtonId",
+    "action": "queryJsonPathAction"
+  },
+  {
+    "event": "click",
+    "selector": "#copyResultButtonId",
+    "action": "copyResultAction"
+  }
+]

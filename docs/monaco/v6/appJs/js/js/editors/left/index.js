@@ -2,7 +2,7 @@ import MonacoEditor from '../../../monaco/MonacoEditor.js';
 
 const startFunc = async (initialJs = '') => {
     const definitionsEditor = new MonacoEditor({
-        elementId: 'definitionsEditor',
+        elementId: 'sourceJsEditorId',
         language: 'javascript',
         value: initialJs
     });

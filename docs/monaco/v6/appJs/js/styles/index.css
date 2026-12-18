@@ -49,18 +49,6 @@ body {
     color: #1d4ed8;
 }
 
-.ast-json-pre {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow: auto;
-    padding: 0.75rem 1rem;
-    background: #fff;
-    color: #1e293b;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.76rem;
-    line-height: 1.45;
-}
-
 .editor-heading {
     display: flex;
     align-items: center;
