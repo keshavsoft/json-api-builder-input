@@ -281,31 +281,62 @@
           }
         },
         {
-          "type": "VariableDeclaration",
-          "kind": "const",
-          "declarations": [
-            {
-              "type": "VariableDeclarator",
-              "id": {
-                "type": "Identifier",
-                "name": "app"
-              },
-              "init": {
-                "type": "NewExpression",
-                "callee": {
-                  "type": "Identifier",
-                  "name": "Hono"
-                },
-                "arguments": []
-              }
-            }
-          ]
-        },
-        {
           "type": "ExportDefaultDeclaration",
           "declaration": {
-            "type": "Identifier",
-            "name": "app"
+            "type": "FunctionDeclaration",
+            "id": {
+              "type": "Identifier",
+              "name": "routes"
+            },
+            "params": [
+              {
+                "type": "AssignmentPattern",
+                "left": {
+                  "type": "Identifier",
+                  "name": "input"
+                },
+                "right": {
+                  "type": "ObjectExpression",
+                  "properties": []
+                }
+              }
+            ],
+            "generator": false,
+            "async": false,
+            "expression": false,
+            "body": {
+              "type": "BlockStatement",
+              "body": [
+                {
+                  "type": "VariableDeclaration",
+                  "kind": "const",
+                  "declarations": [
+                    {
+                      "type": "VariableDeclarator",
+                      "id": {
+                        "type": "Identifier",
+                        "name": "routes"
+                      },
+                      "init": {
+                        "type": "NewExpression",
+                        "callee": {
+                          "type": "Identifier",
+                          "name": "Hono"
+                        },
+                        "arguments": []
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "ReturnStatement",
+                  "argument": {
+                    "type": "Identifier",
+                    "name": "routes"
+                  }
+                }
+              ]
+            }
           }
         }
       ]
