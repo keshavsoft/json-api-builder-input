@@ -24,6 +24,8 @@ const injectImport = ({ ast, localName, importPath, importSnippetTemplate }) => 
 
     const firstNonImport = ast.body.findIndex(node => node.type !== "ImportDeclaration");
     ast.body.splice(firstNonImport < 0 ? ast.body.length : firstNonImport, 0, importNode);
+
+    return importNode;
 };
 
 const injectMount = ({ ast, localName, routePath, mountSnippetTemplate }) => {
@@ -46,6 +48,17 @@ const injectMount = ({ ast, localName, routePath, mountSnippetTemplate }) => {
 
     const exportIndex = ast.body.findIndex(node => node.type === "ExportDefaultDeclaration");
     ast.body.splice(exportIndex < 0 ? ast.body.length : exportIndex, 0, mountNode);
+
+    return mountNode;
+};
+
+const renderAstPanels = (importAstEl, mountAstEl, importNode, mountNode) => {
+    if (importAstEl && importNode) {
+        importAstEl.textContent = JSON.stringify(importNode, null, 2);
+    }
+    if (mountAstEl && mountNode) {
+        mountAstEl.textContent = JSON.stringify(mountNode, null, 2);
+    }
 };
 
 const startFunc = (indexJson, editorInstances) => {
@@ -53,6 +66,11 @@ const startFunc = (indexJson, editorInstances) => {
     const folderNameInput = document.getElementById("folderNameInputId");
     const fileNameInput = document.getElementById("fileNameInputId");
     const selectedKeyEl = document.getElementById("selectedKeyId");
+    const importAstEl = document.getElementById("importAstJsonId");
+    const mountAstEl = document.getElementById("mountAstJsonId");
+
+    const snippets = indexJson?.snippets?.appjs ?? indexJson?.snippets?.routes;
+    renderAstPanels(importAstEl, mountAstEl, snippets?.importJson, snippets?.mountJson);
 
     buildJsButtonId.addEventListener("click", () => {
         const { definitions, selectedSpecEditor } = editorInstances;
@@ -73,24 +91,25 @@ const startFunc = (indexJson, editorInstances) => {
                 sourceType: "module"
             });
 
-            const snippets = indexJson?.snippets?.appjs ?? indexJson?.snippets?.routes;
             const localName = toVariableName(folderName);
             const importPath = `./${folderName}/${fileName}`;
             const routePath = toRoutePath(folderName);
 
-            injectImport({
+            const importNode = injectImport({
                 ast,
                 localName,
                 importPath,
                 importSnippetTemplate: snippets.importJson
             });
 
-            injectMount({
+            const mountNode = injectMount({
                 ast,
                 localName,
                 routePath,
                 mountSnippetTemplate: snippets.mountJson
             });
+
+            renderAstPanels(importAstEl, mountAstEl, importNode, mountNode);
 
             const hookedJs = generate(ast, { indent: "  ", lineEnd: "\n" });
 
