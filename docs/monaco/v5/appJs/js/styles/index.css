@@ -39,6 +39,16 @@ body {
     font-weight: 600;
 }
 
+.copy-badge {
+    cursor: pointer;
+    user-select: none;
+}
+
+.copy-badge:hover {
+    border-color: #8bb5ff;
+    color: #1d4ed8;
+}
+
 .ast-json-pre {
     flex: 1 1 auto;
     min-height: 0;

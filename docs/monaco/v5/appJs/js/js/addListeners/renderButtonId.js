@@ -1,51 +1,41 @@
-const startFunc = (editorInstances) => {
-    const renderButton = document.getElementById("renderButtonId");
+const copyWithFeedback = async (text, targetEl) => {
+    if (!text) return;
+    await navigator.clipboard.writeText(text);
 
-    renderButton.addEventListener("click", () => {
-        const channel = new BroadcastChannel("raka-poka");
-        const transferId = crypto.randomUUID();
-        let json;
-        let timeoutId;
+    if (targetEl) {
+        const originalText = targetEl.textContent;
+        targetEl.textContent = "Copied!";
+        window.setTimeout(() => {
+            targetEl.textContent = originalText;
+        }, 1200);
+    }
+};
 
-        const onPokaMessage = ({ data }) => {
-            if (data?.type !== "poka-ready" || data.transferId !== transferId) return;
+const bindCopySource = (buttonId, getText) => {
+    const button = document.getElementById(buttonId);
+    if (!button) return;
 
-            channel.postMessage({
-                type: "render",
-                transferId,
-                json
-            });
-
-            cleanup();
-        };
-
-        const cleanup = () => {
-            window.clearTimeout(timeoutId);
-            channel.removeEventListener("message", onPokaMessage);
-            channel.close();
-        };
-
-        try {
-            json = JSON.parse(editorInstances.selectedSpecEditor.getValue());
-            const pokaUrl = new URL("../poka/", window.location.href);
-            pokaUrl.searchParams.set("transferId", transferId);
-
-            channel.addEventListener("message", onPokaMessage);
-            timeoutId = window.setTimeout(() => {
-                cleanup();
-                console.error("Poka did not become ready in time.");
-            }, 15000);
-
-            const pokaWindow = window.open(pokaUrl.href, "_blank");
-            if (!pokaWindow) {
-                cleanup();
-                console.error("The browser blocked the Poka tab.");
-            }
-        } catch (error) {
-            cleanup();
-            console.error("Unable to send JSON to Poka:", error);
-        }
+    button.addEventListener("click", () => {
+        copyWithFeedback(getText(), button);
     });
+};
+
+const startFunc = (editorInstances) => {
+    const useAsSourceButton = document.getElementById("useAsSourceButtonId");
+    const importAstEl = document.getElementById("importAstJsonId");
+    const mountAstEl = document.getElementById("mountAstJsonId");
+
+    if (useAsSourceButton) {
+        useAsSourceButton.addEventListener("click", () => {
+            const hookedJs = editorInstances?.selectedSpecEditor?.getValue?.();
+            if (!hookedJs) return;
+            editorInstances.definitions?.setValue?.(hookedJs);
+        });
+    }
+
+    bindCopySource("copyJsButtonId", () => editorInstances?.selectedSpecEditor?.getValue?.());
+    bindCopySource("copyImportAstBadgeId", () => importAstEl?.textContent?.trim());
+    bindCopySource("copyMountAstBadgeId", () => mountAstEl?.textContent?.trim());
 };
 
 export default startFunc;

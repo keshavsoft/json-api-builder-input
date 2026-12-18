@@ -34,14 +34,16 @@
                 <div class="ast-card">
                     <div class="editor-controls justify-content-between">
                         <span class="ast-heading">import AST</span>
-                        <span class="editor-badge">json</span>
+                        <span id="copyImportAstBadgeId" class="editor-badge copy-badge" role="button" tabindex="0"
+                            title="Click to copy">json</span>
                     </div>
                     <pre id="importAstJsonId" class="ast-json-pre mb-0" aria-label="Import AST JSON"></pre>
                 </div>
                 <div class="ast-card">
                     <div class="editor-controls justify-content-between">
                         <span class="ast-heading">usage AST</span>
-                        <span class="editor-badge">json</span>
+                        <span id="copyMountAstBadgeId" class="editor-badge copy-badge" role="button" tabindex="0"
+                            title="Click to copy">json</span>
                     </div>
                     <pre id="mountAstJsonId" class="ast-json-pre mb-0" aria-label="Usage AST JSON"></pre>
                 </div>
@@ -50,7 +52,12 @@
                 <div class="editor-card">
                     <div class="editor-controls">
                         <label class="col-form-label" id="selectedKeyId">hooked js</label>
-                        <button id="renderButtonId" class="btn btn-success btn-sm" type="button">render</button>
+                        <div class="d-flex align-items-center gap-2 ms-auto">
+                            <button id="useAsSourceButtonId" class="btn btn-outline-primary btn-sm text-nowrap"
+                                type="button">← use as source</button>
+                            <button id="copyJsButtonId" class="btn btn-success btn-sm text-nowrap"
+                                type="button">Copy JS</button>
+                        </div>
                     </div>
                     <div id="selectedSpecEditor" class="editor-host definitions-editor-host"
                         aria-label="Hooked JS editor"></div>
