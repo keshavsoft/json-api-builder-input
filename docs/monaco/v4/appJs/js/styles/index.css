@@ -62,8 +62,9 @@ body {
     font-weight: 600;
 }
 
-.editor-controls .form-select {
-    flex: 1 1 auto;
+.editor-controls .form-select,
+.editor-controls .form-control {
+    flex: 1 1 0;
     min-width: 0;
     border-color: #d7deea;
     border-radius: 0.55rem;

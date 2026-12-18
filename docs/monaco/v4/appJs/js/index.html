@@ -18,24 +18,26 @@
             <div class="col-6">
                 <div class="editor-card">
                     <div class="editor-controls">
-                        <label for="mainKeySelect" class="col-form-label">Main keys</label>
-                        <select id="mainKeySelect" class="form-select" aria-label="Choose a main definition key">
-                            <option value="">Choose a key…</option>
-                        </select>
-                        <button id="buildJsButtonId" class="btn btn-primary btn-sm" type="button">build js</button>
+                        <label for="folderNameInputId" class="col-form-label">Folder</label>
+                        <input id="folderNameInputId" class="form-control form-control-sm" type="text" value="api"
+                            placeholder="e.g. api" aria-label="Folder name">
+                        <label for="fileNameInputId" class="col-form-label">File</label>
+                        <input id="fileNameInputId" class="form-control form-control-sm" type="text" value="routes.js"
+                            placeholder="e.g. routes.js" aria-label="File name">
+                        <button id="buildJsButtonId" class="btn btn-primary btn-sm text-nowrap" type="button">hook js</button>
                     </div>
                     <div id="definitionsEditor" class="editor-host definitions-editor-host"
-                        aria-label="Definitions JSON editor"></div>
+                        aria-label="Source JS editor"></div>
                 </div>
             </div>
             <div class="col-6">
                 <div class="editor-card">
                     <div class="editor-controls">
-                        <label for="mainKeySelect" class="col-form-label" id="selectedKeyId">selected key</label>
+                        <label class="col-form-label" id="selectedKeyId">hooked js</label>
                         <button id="renderButtonId" class="btn btn-success btn-sm" type="button">render</button>
                     </div>
                     <div id="selectedSpecEditor" class="editor-host definitions-editor-host"
-                        aria-label="Definitions JSON editor"></div>
+                        aria-label="Hooked JS editor"></div>
 
                 </div>
             </div>

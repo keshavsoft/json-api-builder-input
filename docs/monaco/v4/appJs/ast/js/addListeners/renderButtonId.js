@@ -2,18 +2,18 @@ const startFunc = (editorInstances) => {
     const renderButton = document.getElementById("renderButtonId");
 
     renderButton.addEventListener("click", () => {
-        const channel = new BroadcastChannel("raka-poka");
+        const channel = new BroadcastChannel("appjs-ast-js");
         const transferId = crypto.randomUUID();
-        let json;
+        let jsCode;
         let timeoutId;
 
-        const onPokaMessage = ({ data }) => {
-            if (data?.type !== "poka-ready" || data.transferId !== transferId) return;
+        const onJsReadyMessage = ({ data }) => {
+            if (data?.type !== "js-ready" || data.transferId !== transferId) return;
 
             channel.postMessage({
-                type: "render",
+                type: "load-js",
                 transferId,
-                json
+                jsCode
             });
 
             cleanup();
@@ -21,29 +21,29 @@ const startFunc = (editorInstances) => {
 
         const cleanup = () => {
             window.clearTimeout(timeoutId);
-            channel.removeEventListener("message", onPokaMessage);
+            channel.removeEventListener("message", onJsReadyMessage);
             channel.close();
         };
 
         try {
-            json = JSON.parse(editorInstances.selectedSpecEditor.getValue());
-            const pokaUrl = new URL("../poka/", window.location.href);
-            pokaUrl.searchParams.set("transferId", transferId);
+            jsCode = editorInstances.selectedSpecEditor.getValue();
+            const jsUrl = new URL("../js/", window.location.href);
+            jsUrl.searchParams.set("transferId", transferId);
 
-            channel.addEventListener("message", onPokaMessage);
+            channel.addEventListener("message", onJsReadyMessage);
             timeoutId = window.setTimeout(() => {
                 cleanup();
-                console.error("Poka did not become ready in time.");
+                console.error("appJs/js tab did not become ready in time.");
             }, 15000);
 
-            const pokaWindow = window.open(pokaUrl.href, "_blank");
-            if (!pokaWindow) {
+            const jsWindow = window.open(jsUrl.href, "_blank");
+            if (!jsWindow) {
                 cleanup();
-                console.error("The browser blocked the Poka tab.");
+                console.error("The browser blocked the appJs/js tab.");
             }
         } catch (error) {
             cleanup();
-            console.error("Unable to send JSON to Poka:", error);
+            console.error("Unable to send JS to appJs/js:", error);
         }
     });
 };

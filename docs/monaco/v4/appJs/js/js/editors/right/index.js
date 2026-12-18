@@ -1,10 +1,10 @@
 import MonacoEditor from '../../../monaco/MonacoEditor.js';
 
-const startFunc = async (specBase) => {
+const startFunc = async (initialJs = '') => {
     const definitionsEditor = new MonacoEditor({
         elementId: 'selectedSpecEditor',
-        language: 'json',
-        value: JSON.stringify(specBase, null, 4)
+        language: 'javascript',
+        value: initialJs
     });
 
     return definitionsEditor.initialize();
