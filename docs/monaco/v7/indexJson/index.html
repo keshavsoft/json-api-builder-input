@@ -19,9 +19,14 @@
                 <div class="editor-card">
                     <div class="editor-controls">
                         <label for="jsonPathInputId" class="col-form-label">JSONPath</label>
-                        <input id="jsonPathInputId" class="form-control form-control-sm" type="text"
-                            value="$.snippets.routes.importJson" placeholder="e.g. $.snippets.routes.importJson"
-                            aria-label="JSONPath expression">
+                        <div class="jsonpath-combobox">
+                            <input id="jsonPathInputId" class="form-control form-control-sm" type="text"
+                                value="$.snippets.routes.importJson" placeholder="e.g. $.snippets.routes.importJson"
+                                aria-label="JSONPath expression" role="combobox" aria-autocomplete="list"
+                                aria-expanded="false" aria-controls="jsonPathSuggestionsId"
+                                autocomplete="off" spellcheck="false">
+                            <ul id="jsonPathSuggestionsId" class="jsonpath-suggestions" role="listbox" hidden></ul>
+                        </div>
                         <button id="queryJsonPathButtonId" class="btn btn-primary btn-sm text-nowrap"
                             type="button">show</button>
                     </div>
@@ -33,6 +38,8 @@
                 <div class="editor-card">
                     <div class="editor-controls">
                         <label class="col-form-label" id="selectedPathId">matched json</label>
+                        <span id="matchCountId" class="badge rounded-pill text-bg-light border match-count-badge"
+                            aria-live="polite"></span>
                         <button id="copyResultButtonId" class="btn btn-success btn-sm text-nowrap ms-auto"
                             type="button">Copy JSON</button>
                     </div>

@@ -1,6 +1,6 @@
 import editors from './editors/index.js';
 import addListeners from './addListeners/index.js';
-import indexJson from 'https://keshavsoft.github.io/json-api-builder-input/json/v8/index.json' with {type: 'json'};
+import indexJson from 'https://keshavsoft.github.io/json-api-builder-input/json/v9/index.json' with {type: 'json'};
 import receiveSuppliedJs from "./receiveSuppliedJs.js";
 
 const start = async () => {
