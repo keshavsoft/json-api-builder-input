@@ -1,9 +1,9 @@
-import showSubKeysButton from "./showSubKeysButton.js";
+import buildJsButtonId from "./buildJsButton.js";
 import renderButtonId from "./renderButtonId.js";
 
 const startFunc = (specBase, editorInstances) => {
+    buildJsButtonId(specBase, editorInstances);
 
-    showSubKeysButton(specBase, editorInstances);
     renderButtonId(editorInstances);
 };
 

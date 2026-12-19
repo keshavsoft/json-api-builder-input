@@ -1,0 +1,37 @@
+[
+  {
+    "event": "click",
+    "selector": "#hookJsButtonId",
+    "action": "hookJsAction"
+  },
+  {
+    "event": "click",
+    "selector": "#useAsSourceButtonId",
+    "action": "useAsSourceAction"
+  },
+  {
+    "event": "click",
+    "selector": "#copyJsButtonId",
+    "action": "copyHookedJsAction"
+  },
+  {
+    "event": "click",
+    "selector": "#copyImportAstBadgeId",
+    "action": "copyImportAstAction"
+  },
+  {
+    "event": "click",
+    "selector": "#copyMountAstBadgeId",
+    "action": "copyMountAstAction"
+  },
+  {
+    "event": "click",
+    "selector": "#openImportAstSourceButtonId",
+    "action": "openImportAstSourceAction"
+  },
+  {
+    "event": "click",
+    "selector": "#openMountAstSourceButtonId",
+    "action": "openMountAstSourceAction"
+  }
+]
