@@ -164,3 +164,4 @@ npm run test:v3
 ## License
 
 MIT — see [LICENSE](./LICENSE).
+# json-api-builder-input-templates
