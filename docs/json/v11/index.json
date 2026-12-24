@@ -8466,5 +8466,22 @@
         }
       }
     }
+  },
+  "files": {
+    "package.json": {
+      "name": "my-hono-json-api",
+      "version": "1.0.0",
+      "type": "module",
+      "scripts": {
+        "start": "node app.js"
+      },
+      "dependencies": {
+        "@hono/node-server": "^1.13.0",
+        "hono": "^4.6.0"
+      }
+    },
+    ".env": "PORT=3001\nDATA_ROOT=./data\n",
+    ".env.local": "# Local overrides (do not commit)\nPORT=3001\n",
+    "README.md": "# my-hono-json-api\n\nGenerated with **KeshavSoft JSON API Builder**.\n\n## Structure\n\n- `app.js` — Hono HTTP server entry point\n- `api/` — Route and endpoint modules\n- `data/` — JSON data files (`.json` only)\n- `dataStore/` — Reusable JSON file CRUD helpers (`resolveFile`, `readAll`, `writeAll`, `appendWithTSToken`)\n\n## Run\n\n```bash\nnpm install\nnpm start\n```\n"
   }
 }

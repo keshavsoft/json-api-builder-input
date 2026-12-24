@@ -6,7 +6,7 @@ const readStarterFile = (name) =>
     fs.readFileSync(new URL(`./starterFiles/${name}`, import.meta.url), "utf8");
 
 const starterFiles = Object.freeze({
-    "package.json": readStarterFile("package.json"),
+    "package.json": JSON.parse(readStarterFile("package.json")),
     ".env": readStarterFile(".env"),
     ".env.local": readStarterFile(".env.local"),
     "README.md": readStarterFile("README.md")

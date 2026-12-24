@@ -22,12 +22,9 @@ const latestVersion = getHighestVersionDir(srcDir);
 const entryFile = path.join(srcDir, latestVersion, 'index.js');
 const { default: versionExport } = await import(pathToFileURL(entryFile).href);
 
-const { content, templates, snippets } = versionExport;
 const payload = {
-    version: latestVersion,
-    content,
-    templates,
-    snippets
+    ...versionExport,
+    version: latestVersion
 };
 
 const targetVersionDir = path.join(docsJsonDir, latestVersion);
