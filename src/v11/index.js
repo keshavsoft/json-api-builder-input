@@ -5,8 +5,10 @@ import snippets from "json-api-builder-input-snippets";
 const readJson = (relativePath) =>
     JSON.parse(fs.readFileSync(new URL(relativePath, import.meta.url), "utf8"));
 
-const readStarterFile = (name) =>
-    fs.readFileSync(new URL(`./starterFiles/${name}`, import.meta.url), "utf8");
+const readStarterFile = (name) => {
+    const fileUrl = new URL(`./starterFiles/${name}`, import.meta.url);
+    return fs.existsSync(fileUrl) ? fs.readFileSync(fileUrl, "utf8") : "";
+};
 
 const starterFiles = Object.freeze({
     "package.json": JSON.parse(readStarterFile("package.json")),
