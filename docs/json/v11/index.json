@@ -8480,18 +8480,20 @@
         "hono": "^4.6.0"
       }
     },
-    ".env": "PORT=3001\nDATA_ROOT=./data\n",
-    ".env.local": "# Local overrides (do not commit)\nPORT=3001\n",
-    "README.md": "# my-hono-json-api\n\nGenerated with **KeshavSoft JSON API Builder**.\n\n## Structure\n\n- `app.js` — Hono HTTP server entry point\n- `api/` — Route and endpoint modules\n- `data/` — JSON data files (`.json` only)\n- `dataStore/` — Reusable JSON file CRUD helpers (`resolveFile`, `readAll`, `writeAll`, `appendWithTSToken`)\n\n## Run\n\n```bash\nnpm install\nnpm start\n```\n"
+    ".env": "",
+    ".env.local": "",
+    "README.md": "# my-hono-json-api\r\n\r\nGenerated with **KeshavSoft JSON API Builder**.\r\n\r\n## Structure\r\n\r\n- `app.js` — Hono HTTP server entry point\r\n- `api/` — Route and endpoint modules\r\n- `data/` — JSON data files (`.json` only)\r\n- `dataStore/` — Reusable JSON file CRUD helpers (`resolveFile`, `readAll`, `writeAll`, `appendWithTSToken`)\r\n\r\n## Run\r\n\r\n```bash\r\nnpm install\r\nnpm start\r\n```\r\n"
   },
   "mappings": {
     "app": "app.js",
-    "routes": "routes.js"
+    "routes": "routes.js",
+    "endpoints": "end-points.js"
   },
   "rules": {
     "app": {
       "canHook": [
-        "routes"
+        "routes",
+        "endpoints"
       ]
     },
     "routes": {

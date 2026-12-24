@@ -1,5 +1,5 @@
 {
   "app": "app.js",
   "routes": "routes.js",
-  "endpoints": "endpoints.js"
+  "endpoints": "end-points.js"
 }
