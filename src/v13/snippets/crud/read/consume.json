@@ -1,7 +1,35 @@
-        {
-            "type": "ImportDeclaration",
+{
+    "type": "ExpressionStatement",
+    "start": 0,
+    "end": 52,
+    "loc": {
+        "start": {
+            "line": 1,
+            "column": 0
+        },
+        "end": {
+            "line": 1,
+            "column": 52
+        }
+    },
+    "expression": {
+        "type": "CallExpression",
+        "start": 0,
+        "end": 51,
+        "loc": {
+            "start": {
+                "line": 1,
+                "column": 0
+            },
+            "end": {
+                "line": 1,
+                "column": 51
+            }
+        },
+        "callee": {
+            "type": "MemberExpression",
             "start": 0,
-            "end": 29,
+            "end": 7,
             "loc": {
                 "start": {
                     "line": 1,
@@ -9,46 +37,66 @@
                 },
                 "end": {
                     "line": 1,
-                    "column": 29
+                    "column": 7
                 }
             },
-            "specifiers": [
-                {
-                    "type": "ImportDefaultSpecifier",
-                    "start": 7,
-                    "end": 11,
-                    "loc": {
-                        "start": {
-                            "line": 1,
-                            "column": 7
-                        },
-                        "end": {
-                            "line": 1,
-                            "column": 11
-                        }
+            "object": {
+                "type": "Identifier",
+                "start": 0,
+                "end": 3,
+                "loc": {
+                    "start": {
+                        "line": 1,
+                        "column": 0
                     },
-                    "local": {
-                        "type": "Identifier",
-                        "start": 7,
-                        "end": 11,
-                        "loc": {
-                            "start": {
-                                "line": 1,
-                                "column": 7
-                            },
-                            "end": {
-                                "line": 1,
-                                "column": 11
-                            }
-                        },
-                        "name": "read"
+                    "end": {
+                        "line": 1,
+                        "column": 3
                     }
-                }
-            ],
-            "source": {
+                },
+                "name": "app"
+            },
+            "property": {
+                "type": "Identifier",
+                "start": 4,
+                "end": 7,
+                "loc": {
+                    "start": {
+                        "line": 1,
+                        "column": 4
+                    },
+                    "end": {
+                        "line": 1,
+                        "column": 7
+                    }
+                },
+                "name": "get"
+            },
+            "computed": false,
+            "optional": false
+        },
+        "arguments": [
+            {
                 "type": "Literal",
+                "start": 8,
+                "end": 15,
+                "loc": {
+                    "start": {
+                        "line": 1,
+                        "column": 8
+                    },
+                    "end": {
+                        "line": 1,
+                        "column": 15
+                    }
+                },
+                "value": "/read",
+                "raw": "\"/read\""
+            },
+            {
+                "type": "ArrowFunctionExpression",
                 "start": 17,
-                "end": 28,
+                "end": 50,
                 "loc": {
                     "start": {
                         "line": 1,
@@ -56,11 +104,148 @@
                     },
                     "end": {
                         "line": 1,
-                        "column": 28
+                        "column": 50
                     }
                 },
-                "value": "./read.js",
-                "raw": "\"./read.js\""
-            },
-            "attributes": []
-        }
+                "id": null,
+                "expression": true,
+                "generator": false,
+                "async": true,
+                "params": [
+                    {
+                        "type": "Identifier",
+                        "start": 24,
+                        "end": 25,
+                        "loc": {
+                            "start": {
+                                "line": 1,
+                                "column": 24
+                            },
+                            "end": {
+                                "line": 1,
+                                "column": 25
+                            }
+                        },
+                        "name": "c"
+                    }
+                ],
+                "body": {
+                    "type": "CallExpression",
+                    "start": 30,
+                    "end": 50,
+                    "loc": {
+                        "start": {
+                            "line": 1,
+                            "column": 30
+                        },
+                        "end": {
+                            "line": 1,
+                            "column": 50
+                        }
+                    },
+                    "callee": {
+                        "type": "MemberExpression",
+                        "start": 30,
+                        "end": 36,
+                        "loc": {
+                            "start": {
+                                "line": 1,
+                                "column": 30
+                            },
+                            "end": {
+                                "line": 1,
+                                "column": 36
+                            }
+                        },
+                        "object": {
+                            "type": "Identifier",
+                            "start": 30,
+                            "end": 31,
+                            "loc": {
+                                "start": {
+                                    "line": 1,
+                                    "column": 30
+                                },
+                                "end": {
+                                    "line": 1,
+                                    "column": 31
+                                }
+                            },
+                            "name": "c"
+                        },
+                        "property": {
+                            "type": "Identifier",
+                            "start": 32,
+                            "end": 36,
+                            "loc": {
+                                "start": {
+                                    "line": 1,
+                                    "column": 32
+                                },
+                                "end": {
+                                    "line": 1,
+                                    "column": 36
+                                }
+                            },
+                            "name": "json"
+                        },
+                        "computed": false,
+                        "optional": false
+                    },
+                    "arguments": [
+                        {
+                            "type": "AwaitExpression",
+                            "start": 37,
+                            "end": 49,
+                            "loc": {
+                                "start": {
+                                    "line": 1,
+                                    "column": 37
+                                },
+                                "end": {
+                                    "line": 1,
+                                    "column": 49
+                                }
+                            },
+                            "argument": {
+                                "type": "CallExpression",
+                                "start": 43,
+                                "end": 49,
+                                "loc": {
+                                    "start": {
+                                        "line": 1,
+                                        "column": 43
+                                    },
+                                    "end": {
+                                        "line": 1,
+                                        "column": 49
+                                    }
+                                },
+                                "callee": {
+                                    "type": "Identifier",
+                                    "start": 43,
+                                    "end": 47,
+                                    "loc": {
+                                        "start": {
+                                            "line": 1,
+                                            "column": 43
+                                        },
+                                        "end": {
+                                            "line": 1,
+                                            "column": 47
+                                        }
+                                    },
+                                    "name": "read"
+                                },
+                                "arguments": [],
+                                "optional": false
+                            }
+                        }
+                    ],
+                    "optional": false
+                }
+            }
+        ],
+        "optional": false
+    }
+}
