@@ -1,0 +1,17 @@
+{
+  "type": "ImportDeclaration",
+  "specifiers": [
+    {
+      "type": "ImportDefaultSpecifier",
+      "local": {
+        "type": "Identifier",
+        "name": "poka"
+      }
+    }
+  ],
+  "source": {
+    "type": "Literal",
+    "value": "raka",
+    "raw": "\"raka\""
+  }
+}
