@@ -1,0 +1,12 @@
+{
+  "app": {
+    "canHook": [
+      "routes"
+    ]
+  },
+  "routes": {
+    "canHook": [
+      "routes"
+    ]
+  }
+}
