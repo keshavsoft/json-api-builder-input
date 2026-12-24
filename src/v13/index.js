@@ -5,8 +5,8 @@ import starterFiles from "./readStarterFile.js";
 import mappings from "./mappings.json" with {type: "json"};
 import rules from "./rules.json" with {type: "json"};
 
-const v12 = Object.freeze({
-    version: "v12",
+const v13 = Object.freeze({
+    version: "v13",
     templates,
     snippets,
     files: starterFiles,
@@ -14,4 +14,4 @@ const v12 = Object.freeze({
     rules
 });
 
-export default v12;
+export default v13;

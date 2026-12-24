@@ -8793,8 +8793,8 @@
         "hono": "^4.6.0"
       }
     },
-    ".env": "",
-    ".env.local": "",
+    ".env": "PORT=3001\nDATA_ROOT=./data\n",
+    ".env.local": "PORT=3001\nDATA_ROOT=./data\n",
     "README.md": "# my-hono-json-api\r\n\r\nGenerated with **KeshavSoft JSON API Builder**.\r\n\r\n## Structure\r\n\r\n- `app.js` — Hono HTTP server entry point\r\n- `api/` — Route and endpoint modules\r\n- `data/` — JSON data files (`.json` only)\r\n- `dataStore/` — Reusable JSON file CRUD helpers (`resolveFile`, `readAll`, `writeAll`, `appendWithTSToken`)\r\n\r\n## Run\r\n\r\n```bash\r\nnpm install\r\nnpm start\r\n```\r\n"
   },
   "mappings": {
