@@ -1,6 +1,6 @@
 {
   "name": "json-api-builder-input",
-  "version": "1.15.2",
+  "version": "1.15.3",
   "description": "Versioned JSON configuration and source templates for KeshavSoft JSON API Builder.",
   "type": "module",
   "main": "./src/index.js",

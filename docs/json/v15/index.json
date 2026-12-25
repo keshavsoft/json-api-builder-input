@@ -16909,24 +16909,37 @@
       }
     },
     "crud": {
-      "read": {
-        "import": {
-          "type": "ImportDeclaration",
-          "start": 0,
-          "end": 29,
-          "loc": {
-            "start": {
-              "line": 1,
-              "column": 0
-            },
-            "end": {
-              "line": 1,
-              "column": 29
-            }
+      "import": {
+        "type": "ImportDeclaration",
+        "start": 0,
+        "end": 29,
+        "loc": {
+          "start": {
+            "line": 1,
+            "column": 0
           },
-          "specifiers": [
-            {
-              "type": "ImportDefaultSpecifier",
+          "end": {
+            "line": 1,
+            "column": 29
+          }
+        },
+        "specifiers": [
+          {
+            "type": "ImportDefaultSpecifier",
+            "start": 7,
+            "end": 11,
+            "loc": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "local": {
+              "type": "Identifier",
               "start": 7,
               "end": 11,
               "loc": {
@@ -16939,43 +16952,63 @@
                   "column": 11
                 }
               },
-              "local": {
-                "type": "Identifier",
-                "start": 7,
-                "end": 11,
-                "loc": {
-                  "start": {
-                    "line": 1,
-                    "column": 7
-                  },
-                  "end": {
-                    "line": 1,
-                    "column": 11
-                  }
-                },
-                "name": "read"
-              }
+              "name": "read"
             }
-          ],
-          "source": {
-            "type": "Literal",
-            "start": 17,
-            "end": 28,
-            "loc": {
-              "start": {
-                "line": 1,
-                "column": 17
-              },
-              "end": {
-                "line": 1,
-                "column": 28
-              }
+          }
+        ],
+        "source": {
+          "type": "Literal",
+          "start": 17,
+          "end": 28,
+          "loc": {
+            "start": {
+              "line": 1,
+              "column": 17
             },
-            "value": "./read.js",
-            "raw": "\"./read.js\""
+            "end": {
+              "line": 1,
+              "column": 28
+            }
           },
-          "attributes": []
+          "value": "./read.js",
+          "raw": "\"./read.js\""
         },
+        "attributes": []
+      },
+      "create": {
+        "consume": {
+          "type": "ExpressionStatement",
+          "expression": {
+            "type": "CallExpression",
+            "callee": {
+              "type": "MemberExpression",
+              "object": {
+                "type": "Identifier",
+                "name": "app"
+              },
+              "property": {
+                "type": "Identifier",
+                "name": "post"
+              },
+              "computed": false,
+              "optional": false
+            },
+            "arguments": [
+              {
+                "type": "Literal",
+                "value": "/customers",
+                "raw": "\"/customers\""
+              },
+              {
+                "type": "Identifier",
+                "name": "create"
+              }
+            ],
+            "optional": false
+          }
+        }
+      },
+      "read": {
         "consume": {
           "type": "ExpressionStatement",
           "start": 0,
@@ -17227,6 +17260,72 @@
             "optional": false
           }
         }
+      },
+      "update": {
+        "consume": {
+          "type": "ExpressionStatement",
+          "expression": {
+            "type": "CallExpression",
+            "callee": {
+              "type": "MemberExpression",
+              "object": {
+                "type": "Identifier",
+                "name": "app"
+              },
+              "property": {
+                "type": "Identifier",
+                "name": "put"
+              },
+              "computed": false,
+              "optional": false
+            },
+            "arguments": [
+              {
+                "type": "Literal",
+                "value": "/customers/:id",
+                "raw": "\"/customers/:id\""
+              },
+              {
+                "type": "Identifier",
+                "name": "update"
+              }
+            ],
+            "optional": false
+          }
+        }
+      },
+      "delete": {
+        "consume": {
+          "type": "ExpressionStatement",
+          "expression": {
+            "type": "CallExpression",
+            "callee": {
+              "type": "MemberExpression",
+              "object": {
+                "type": "Identifier",
+                "name": "app"
+              },
+              "property": {
+                "type": "Identifier",
+                "name": "delete"
+              },
+              "computed": false,
+              "optional": false
+            },
+            "arguments": [
+              {
+                "type": "Literal",
+                "value": "/customers/:id",
+                "raw": "\"/customers/:id\""
+              },
+              {
+                "type": "Identifier",
+                "name": "remove"
+              }
+            ],
+            "optional": false
+          }
+        }
       }
     }
   },
@@ -17250,7 +17349,11 @@
   "mappings": {
     "app": "app.js",
     "routes": "routes.js",
-    "endpoints": "end-points.js"
+    "endpoints": "end-points.js",
+    "create": "create.js",
+    "read": "read.js",
+    "update": "update.js",
+    "delete": "delete.js"
   },
   "rules": {
     "app": {

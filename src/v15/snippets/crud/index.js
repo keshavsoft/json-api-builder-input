@@ -1,9 +1,15 @@
-import importJson from "./read/import.json" with {type: "json"};
-import consume from "./read/consume.json" with {type: "json"};
+import importJson from "./import.json" with { type: "json" };
+import createConsume from "./create/consume.json" with { type: "json" };
+import readConsume from "./read/consume.json" with { type: "json" };
+import updateConsume from "./update/consume.json" with { type: "json" };
+import deleteConsume from "./delete/consume.json" with { type: "json" };
 
 const snippets = Object.freeze({
     import: importJson,
-    consume
+    create: Object.freeze({ consume: createConsume }),
+    read: Object.freeze({ consume: readConsume }),
+    update: Object.freeze({ consume: updateConsume }),
+    delete: Object.freeze({ consume: deleteConsume })
 });
 
 export default snippets;

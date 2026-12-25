@@ -1,5 +1,9 @@
 {
   "app": "app.js",
   "routes": "routes.js",
-  "endpoints": "end-points.js"
+  "endpoints": "end-points.js",
+  "create": "create.js",
+  "read": "read.js",
+  "update": "update.js",
+  "delete": "delete.js"
 }
