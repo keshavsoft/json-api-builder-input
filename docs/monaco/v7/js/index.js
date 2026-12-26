@@ -1,7 +1,7 @@
 import editors from './editors/index.js';
 import addListeners from './addListeners/index.js';
 import actions from './addListeners/actions.js';
-import indexJson from 'https://keshavsoft.github.io/json-api-builder-input/json/v15/index.json' with {type: 'json'};
+import indexJson from 'https://keshavsoft.github.io/json-api-builder-input/json/v16/index.json' with {type: 'json'};
 
 const start = async () => {
     const editorApi = await editors({ indexJson });
