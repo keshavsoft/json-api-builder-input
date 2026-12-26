@@ -6,7 +6,8 @@
       "create",
       "delete",
       "read",
-      "update"
+      "update",
+      "createAndRedirect"
     ]
   },
   "routes": {
@@ -16,7 +17,8 @@
       "create",
       "delete",
       "read",
-      "update"
+      "update",
+      "createAndRedirect"
     ]
   },
   "endpoints": {
@@ -24,7 +26,8 @@
       "create",
       "delete",
       "read",
-      "update"
+      "update",
+      "createAndRedirect"
     ]
   }
 }

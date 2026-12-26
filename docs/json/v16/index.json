@@ -17178,7 +17178,8 @@
     "create": "create.js",
     "read": "read.js",
     "update": "update.js",
-    "delete": "delete.js"
+    "delete": "delete.js",
+    "createAndRedirect": "createAndRedirect.js"
   },
   "rules": {
     "app": {
@@ -17188,7 +17189,8 @@
         "create",
         "delete",
         "read",
-        "update"
+        "update",
+        "createAndRedirect"
       ]
     },
     "routes": {
@@ -17198,7 +17200,8 @@
         "create",
         "delete",
         "read",
-        "update"
+        "update",
+        "createAndRedirect"
       ]
     },
     "endpoints": {
@@ -17206,7 +17209,8 @@
         "create",
         "delete",
         "read",
-        "update"
+        "update",
+        "createAndRedirect"
       ]
     }
   }
