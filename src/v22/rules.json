@@ -1,0 +1,33 @@
+{
+  "app": {
+    "canHook": [
+      "routes",
+      "endpoints",
+      "create",
+      "delete",
+      "read",
+      "update",
+      "createAndRedirect"
+    ]
+  },
+  "routes": {
+    "canHook": [
+      "routes",
+      "endpoints",
+      "create",
+      "delete",
+      "read",
+      "update",
+      "createAndRedirect"
+    ]
+  },
+  "endpoints": {
+    "canHook": [
+      "create",
+      "delete",
+      "read",
+      "update",
+      "createAndRedirect"
+    ]
+  }
+}

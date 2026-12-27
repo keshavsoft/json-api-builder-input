@@ -60,6 +60,26 @@
     "action": "selectExplorerNodeAction"
   },
   {
+    "event": "click",
+    "selector": ".visual-item-card",
+    "action": "selectExplorerNodeAction"
+  },
+  {
+    "event": "click",
+    "selector": ".crumb-btn",
+    "action": "selectExplorerNodeAction"
+  },
+  {
+    "event": "click",
+    "selector": ".table-link-btn",
+    "action": "selectExplorerNodeAction"
+  },
+  {
+    "event": "click",
+    "selector": "#resultTabsId .view-toggle-btn",
+    "action": "selectResultTabAction"
+  },
+  {
     "event": "pointerdown",
     "selector": "body",
     "action": "handleDocumentPointerDownAction"

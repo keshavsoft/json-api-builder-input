@@ -2,6 +2,7 @@ import editors from './editors/index.js';
 import addListeners from './addListeners/index.js';
 import actions from './addListeners/actions.js';
 import createExplorer from './explorer.js';
+import createVisualizer from './visualizer/index.js';
 import { showJsonSummary } from './summary.js';
 
 const indexJsonUrl = 'https://keshavsoft.github.io/json-api-builder-input/json/v21/index.json';
@@ -50,16 +51,19 @@ const start = async () => {
     const inputEl = document.getElementById('jsonPathInputId');
     if (inputEl) inputEl.value = initialPath;
 
+    const editorApi = await editors({ indexJson });
+    const visualizer = createVisualizer({ editors: editorApi, sourceData: indexJson });
+
     const explorer = createExplorer({
         containerId: 'explorerPanelId',
         data: indexJson,
         initialPath,
+        duplicateMap: visualizer.duplicateMap,
         onSearchCount: updateSearchCount
     });
 
-    const editorApi = await editors({ indexJson });
     showJsonSummary('sourceMetaId', 'sourceCountsId', indexJson, editorApi.getSourceText(), { isSource: true });
-    addListeners({ editors: editorApi, explorer });
+    addListeners({ editors: editorApi, explorer, visualizer });
 
     actions.queryJsonPathAction();
 };

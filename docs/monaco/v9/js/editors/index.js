@@ -4,7 +4,7 @@ import rightEditor from './right/index.js';
 const wrapEditor = (instance) => ({
     instance,
     get: () => instance.getValue(),
-    set: (value) => instance.setValue(value ?? ''),
+    set: (value, language) => instance.setValue(value ?? '', language),
     layout: () => instance.layout()
 });
 

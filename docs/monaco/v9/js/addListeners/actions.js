@@ -182,7 +182,7 @@ const runQuery = ({ strict = true, scrollExplorer = true } = {}) => {
         setMatchBadge("invalid json", "danger");
         setSummaryText("resultMetaId", "resultCountsId", "Invalid JSON", "Check syntax in raw JSON editor");
         if (strict) {
-            context.editors.resultJson.set(`Invalid JSON in source editor:\n${err.message}`);
+            context.visualizer?.showRawMessage(`Invalid JSON in source editor:\n${err.message}`);
         }
         return;
     }
@@ -198,10 +198,11 @@ const runQuery = ({ strict = true, scrollExplorer = true } = {}) => {
         const output = matches.length === 1 ? matches[0] : matches;
         const resultText = JSON.stringify(output, null, 2);
 
-        context.editors.resultJson.set(resultText);
-        getSelectedPathEl().textContent = jsonPath;
+        const selectedEl = getSelectedPathEl();
+        if (selectedEl) selectedEl.textContent = jsonPath;
         showJsonSummary("resultMetaId", "resultCountsId", output, resultText);
         context.explorer?.setActivePath(jsonPath, { scroll: scrollExplorer });
+        context.visualizer?.inspect({ path: jsonPath, data: output, rawText: resultText });
 
         if (matches.length === 0) {
             setMatchBadge("0 matches", "warning");
@@ -214,7 +215,7 @@ const runQuery = ({ strict = true, scrollExplorer = true } = {}) => {
         setMatchBadge("invalid path", "danger");
         setSummaryText("resultMetaId", "resultCountsId", "Invalid JSONPath", "Check query expression");
         if (strict) {
-            context.editors.resultJson.set(`Invalid JSONPath:\n${err.message}`);
+            context.visualizer?.showRawMessage(`Invalid JSONPath:\n${err.message}`);
         }
     }
 };
@@ -249,7 +250,8 @@ export const actions = {
     },
 
     copyResultAction: (_event, matchElement) => {
-        copyWithFeedback(context.editors.resultJson.get(), matchElement);
+        const text = context.visualizer?.getCopyText?.() ?? context.editors.resultJson.get();
+        copyWithFeedback(text, matchElement);
     },
 
     jsonPathFocusAction: () => {
@@ -338,8 +340,12 @@ export const actions = {
         const input = getInputEl();
         if (!path || !input) return;
         input.value = path;
-        runQuery({ strict: true, scrollExplorer: false });
+        runQuery({ strict: true, scrollExplorer: matchElement.classList.contains("crumb-btn") });
         closeSuggestions();
+    },
+
+    selectResultTabAction: (_event, matchElement) => {
+        context.visualizer?.setTab(matchElement.dataset.tab);
     },
 
     handleDocumentPointerDownAction: (event) => {

@@ -1,0 +1,18 @@
+{
+  "type": "ExpressionStatement",
+  "expression": {
+    "type": "CallExpression",
+    "callee": {
+      "type": "MemberExpression",
+      "object": { "type": "Identifier", "name": "app" },
+      "property": { "type": "Identifier", "name": "delete" },
+      "computed": false,
+      "optional": false
+    },
+    "arguments": [
+      { "type": "Literal", "value": "/delete/:id", "raw": "\"/delete/:id\"" },
+      { "type": "Identifier", "name": "remove" }
+    ],
+    "optional": false
+  }
+}

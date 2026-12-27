@@ -1,54 +1,10 @@
-const IDENTIFIER_RE = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
-
-const formatKeyPath = (basePath, key) => (
-    IDENTIFIER_RE.test(key) ? `${basePath}.${key}` : `${basePath}[${JSON.stringify(key)}]`
-);
-
-const formatBytes = (bytes) => (
-    bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toFixed(bytes >= 10240 ? 0 : 1)} KB`
-);
-
-const formatCompactLines = (lines) => (
-    lines >= 1000 ? `${(lines / 1000).toFixed(1)}k lines` : `${lines} ${lines === 1 ? 'line' : 'lines'}`
-);
-
-export const classifyNode = (value) => {
-    if (value === null || typeof value === 'number' || typeof value === 'boolean') {
-        return { badge: 'Value', cls: 'value' };
-    }
-    if (typeof value === 'string') {
-        return { badge: 'Text', cls: 'text' };
-    }
-    if (Array.isArray(value)) {
-        return { badge: 'Array', cls: 'array' };
-    }
-    if (typeof value.tagName === 'string' && Array.isArray(value.children)) {
-        return { badge: 'HTML', cls: 'html' };
-    }
-    if (
-        value.type === 'Program' ||
-        (typeof value.type === 'string' &&
-            ('body' in value || 'specifiers' in value || 'callee' in value || 'loc' in value))
-    ) {
-        return { badge: 'AST', cls: 'ast' };
-    }
-    return { badge: 'JSON', cls: 'json' };
-};
-
-export const estimateJsonLines = (value) => {
-    if (value === null || typeof value !== 'object') return 1;
-    if (Array.isArray(value)) {
-        if (value.length === 0) return 1;
-        let total = 2;
-        for (const item of value) total += estimateJsonLines(item);
-        return total;
-    }
-    const keys = Object.keys(value);
-    if (keys.length === 0) return 1;
-    let total = 2;
-    for (const key of keys) total += estimateJsonLines(value[key]);
-    return total;
-};
+import {
+    classifyNode,
+    estimateJsonLines,
+    formatBytes,
+    formatCompactLines,
+    formatKeyPath
+} from './visualizer/classify.js';
 
 const collectLeafBadges = (value, badges = new Set(), depth = 0) => {
     const info = classifyNode(value);
@@ -102,7 +58,17 @@ const findRootMatchPath = (cards, rawPath) => {
     return '';
 };
 
-export const buildRootCards = (rootJson) => {
+const hasDuplicateInside = (cardPath, duplicateMap) => {
+    if (!duplicateMap || duplicateMap.size === 0) return false;
+    for (const path of duplicateMap.keys()) {
+        if (path === cardPath || path.startsWith(`${cardPath}.`) || path.startsWith(`${cardPath}[`)) {
+            return true;
+        }
+    }
+    return false;
+};
+
+export const buildRootCards = (rootJson, duplicateMap) => {
     if (!rootJson || typeof rootJson !== 'object' || Array.isArray(rootJson)) {
         return [];
     }
@@ -127,6 +93,7 @@ export const buildRootCards = (rootJson) => {
                 : 'value';
         const badges = Array.from(collectLeafBadges(value));
         const summary = buildSummaryLine(value);
+        const hasDuplicate = hasDuplicateInside(path, duplicateMap);
 
         cards.push({
             key,
@@ -138,7 +105,8 @@ export const buildRootCards = (rootJson) => {
             countLabel,
             badges,
             summary,
-            searchText: `${key} ${path} ${summary} ${badges.join(' ')}`.toLowerCase()
+            hasDuplicate,
+            searchText: `${key} ${path} ${summary} ${badges.join(' ')} ${hasDuplicate ? 'duplicate' : ''}`.toLowerCase()
         });
     }
 
@@ -154,9 +122,9 @@ export const filterRootCards = (cards, rawQuery) => {
     };
 };
 
-export const createExplorer = ({ containerId, data, initialPath = '', onSearchCount }) => {
+export const createExplorer = ({ containerId, data, initialPath = '', duplicateMap, onSearchCount }) => {
     const container = document.getElementById(containerId);
-    const cards = buildRootCards(data);
+    const cards = buildRootCards(data, duplicateMap);
 
     let activePath = findRootMatchPath(cards, initialPath);
     let currentQuery = '';
@@ -197,6 +165,13 @@ export const createExplorer = ({ containerId, data, initialPath = '', onSearchCo
             badge.className = `explorer-badge badge-${label.toLowerCase()}`;
             badge.textContent = label;
             badgeList.append(badge);
+        }
+        if (card.hasDuplicate) {
+            const dup = document.createElement('span');
+            dup.className = 'explorer-badge badge-duplicate';
+            dup.textContent = 'Dup';
+            dup.title = 'Contains duplicate AST template';
+            badgeList.append(dup);
         }
 
         const stats = document.createElement('span');

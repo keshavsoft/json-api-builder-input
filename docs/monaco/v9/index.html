@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>V8 · indexJson Explorer</title>
+    <title>V9 · indexJson Visualizer</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
@@ -15,7 +15,7 @@
 <body>
     <header class="app-header">
         <div class="app-brand">
-            <span class="app-title">indexJson Viewer</span>
+            <span class="app-title">indexJson Visualizer</span>
             <span id="versionBadgeId" class="version-badge" hidden></span>
         </div>
 
@@ -65,16 +65,22 @@
                 </footer>
             </section>
 
-            <section class="editor-card" aria-label="Selected JSON inspector">
+            <section class="editor-card" aria-label="Artifact visualizer">
                 <div class="editor-controls">
                     <span class="pane-label selected-path" id="selectedPathId">matched json</span>
                     <span id="matchCountId" class="badge rounded-pill text-bg-light border match-count-badge"
                         aria-live="polite"></span>
-                    <button id="copyResultButtonId" class="btn btn-success btn-sm text-nowrap ms-auto"
+                    <div id="resultTabsId" class="view-toggle ms-auto" role="group" aria-label="Result view mode" hidden></div>
+                    <button id="copyResultButtonId" class="btn btn-success btn-sm text-nowrap"
                         type="button">Copy JSON</button>
                 </div>
+                <nav id="resultBreadcrumbsId" class="result-breadcrumbs" aria-label="Path breadcrumb" hidden></nav>
+                <div id="knowledgeStripId" class="knowledge-strip" role="region" aria-label="Extracted facts" hidden></div>
+                <div id="resultVisualPanelId" class="visual-panel" role="region" aria-label="Visualized content" hidden></div>
+                <iframe id="resultPreviewFrameId" class="preview-frame" sandbox=""
+                    title="Sandboxed HTML preview" hidden></iframe>
                 <div id="resultJsonEditorId" class="editor-host definitions-editor-host"
-                    aria-label="Matched JSON editor"></div>
+                    aria-label="Code and JSON inspector"></div>
                 <footer class="editor-footer">
                     <span id="resultMetaId" class="editor-footer-label">Matched JSON</span>
                     <span id="resultCountsId" class="editor-footer-text">Waiting for JSONPath query…</span>
@@ -108,6 +114,7 @@
     <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
 
     <script type="module" src="https://keshavsoft.github.io/dom-primitive-bindings/dist/v8/min.js"></script>
+    <script type="module" src="https://keshavsoft.github.io/estree-printer/dist/v4/min.js"></script>
 
     <script type="module" src="./js/index.js"></script>
 </body>

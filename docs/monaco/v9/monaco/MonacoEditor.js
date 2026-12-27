@@ -83,9 +83,14 @@ class MonacoEditor {
         return this.editor.getValue();
     }
 
-    setValue(value) {
+    setValue(value, language) {
         this.#ensureInitialized();
+        if (language && this.monaco && this.model && this.language !== language) {
+            this.monaco.editor.setModelLanguage(this.model, language);
+            this.language = language;
+        }
         this.editor.setValue(value ?? '');
+        this.editor.setScrollTop(0);
     }
 
     focus() {
