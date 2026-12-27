@@ -5,7 +5,7 @@ import createExplorer from './explorer.js';
 import createVisualizer from './visualizer/index.js';
 import { showJsonSummary } from './summary.js';
 
-const indexJsonUrl = 'https://keshavsoft.github.io/json-api-builder-input/json/v21/index.json';
+const indexJsonUrl = 'https://keshavsoft.github.io/json-api-builder-input/json/v22/index.json';
 const DEFAULT_JSON_PATH = '$.public';
 
 const showSourceLink = (url) => {
