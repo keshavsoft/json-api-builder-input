@@ -19,23 +19,23 @@ Single Source of Truth for **KeshavSoft JSON API Builder** — versioned pure JS
 
 ---
 
-## The Story (`src/v20/` · `1.20.1`)
+## The Story (`src/v21/` · `1.21.1`)
 
 Everything in `json-api-builder-input` is **pure data and ESTree/DOM JSON** — no generators, no disk writes, no server startup. Every CLI tool in the ecosystem consumes this one contract without hardcoding filenames, imports, routes, or HTML pages.
 
-**Every `src/v20/` folder is 100% standalone** (zero imports from older `v16`/`v17`/`v18`/`v19` folders).
+**Every `src/v21/` folder is 100% standalone** (zero imports from older `v16`–`v20` folders).
 
-### What `v20` exports
+### What `v21` exports
 
 | Property | Purpose |
 | :--- | :--- |
-| `version` | `"v20"` |
+| `version` | `"v21"` |
 | `templates` | ESTree `Program` JSON templates (`app`, `routes`, `dataStore`, `handlers`, `crud.hono` including `createAndRedirect` exporting `createAndRedirect` and redirecting to `"show/index.html"`) |
 | `snippets` | AST snippets for hooking (`crud.import`, `crud.{create,read,update,delete,createAndRedirect}.consume`, `routes.guidelines`, `routes.{import,consume}`, `handlers.read`) |
 | `files` | Starter project text files (`package.json`, `.env`, `.env.local`, `README.md`) |
 | `mappings` | Valid key → filename dictionary (`app`, `routes`, `endpoints`, `create`, `read`, `update`, `delete`, `createAndRedirect`) |
 | `rules` | Allowed `canHook` rules per host (`app`, `routes`, `endpoints`) |
-| `public` | Pure JSON frontend assets: `"create.html"` (DOM spec) and `show: { "index.html", "index.js" (ESTree), "columns.json" }` |
+| `public` | Pure JSON frontend assets: `"create.html"` (DOM spec) and `show: { "index.html" (loads json-to-dom v42 + run-instructions v25), "index.js" (ESTree calling table.bodyOnlyNoBase into #table-body-id), "columns.json" }` |
 
 ---
 
@@ -52,7 +52,7 @@ Requires **Node.js >= 20**.
 ```javascript
 import input from "json-api-builder-input";
 
-console.log(input.version);                    // "v20"
+console.log(input.version);                    // "v21"
 console.log(Object.keys(input.mappings));      // ["app", "routes", "endpoints", "create", ...]
 console.log(Object.keys(input.snippets.crud)); // ["import", "create", "read", "update", "delete", "createAndRedirect"]
 console.log(input.snippets.routes.guidelines); // import & consume placement rules
@@ -66,9 +66,9 @@ console.log(Object.keys(input.public));        // ["create.html", "show"]
 ```text
 json-api-builder-input/
 ├── src/
-│   ├── index.js                         # Re-exports ./v20/index.js
-│   ├── v15/ .. v19/                     # Preserved versions
-│   └── v20/                             # Standalone current version (0 cross-version imports)
+│   ├── index.js                         # Re-exports ./v21/index.js
+│   ├── v15/ .. v20/                     # Preserved versions
+│   └── v21/                             # Standalone current version (0 cross-version imports)
 │       ├── index.js
 │       ├── mappings.json
 │       ├── rules.json
@@ -85,7 +85,7 @@ json-api-builder-input/
 ## Build & Test
 
 ```bash
-npm run build:json   # Generates docs/json/v20/index.json
+npm run build:json   # Generates docs/json/v21/index.json
 npm test
 ```
 

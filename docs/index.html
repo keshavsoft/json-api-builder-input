@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>json-api-builder-input (v20) | Versioned Pure JSON Input</title>
+  <title>json-api-builder-input (v21) | Versioned Pure JSON Input</title>
   <style>
     :root { --ink:#182230; --muted:#526071; --line:#e2e8f0; --blue:#1d4ed8; --wash:#f1f5f9; }
     * { box-sizing:border-box; }
@@ -46,9 +46,9 @@
     </nav>
   </header>
   <main>
-    <div class="eyebrow">KeshavSoft · JSON API Builder · v20 (1.20.1)</div>
+    <div class="eyebrow">KeshavSoft · JSON API Builder · v21 (1.21.1)</div>
     <h1>Single Source of Truth for backend &amp; frontend JSON.</h1>
-    <p class="lead">Every template, AST hook snippet, guideline, starter file, mapping, rule, and <code>public/</code> UI spec lives in standalone <code>src/v20/</code> with zero cross-version imports.</p>
+    <p class="lead">Every template, AST hook snippet, guideline, starter file, mapping, rule, and <code>public/</code> UI spec lives in standalone <code>src/v21/</code> with zero cross-version imports.</p>
     <div class="actions">
       <a class="btn primary" href="./usage.html">Usage Guide</a>
       <a class="btn" href="./architecture.html">Architecture</a>
@@ -58,14 +58,14 @@
     <div class="grid">
       <section class="card"><h3>Backend Templates</h3><p>ESTree <code>Program</code> JSON for <code>app</code>, <code>routes</code>, <code>dataStore</code>, <code>handlers</code>, and <code>crud.hono</code> (including <code>createAndRedirect</code> redirecting to <code>show/index.html</code>).</p></section>
       <section class="card"><h3>AST Hook Snippets</h3><p><code>crud.import</code>, <code>crud.*.consume</code> (including <code>createAndRedirect</code>), and <code>routes.guidelines</code> for zero-regex hooking.</p></section>
-      <section class="card"><h3>Frontend <code>public/</code> Specs</h3><p>Pure JSON: <code>create.html</code> (DOM spec) and <code>show/{index.html, index.js (ESTree), columns.json}</code>.</p></section>
-      <section class="card"><h3>Standalone Versions</h3><p><code>src/v20/</code> has <code>0</code> imports from older <code>v16</code>–<code>v19</code> folders, so old versions can be archived safely.</p></section>
+      <section class="card"><h3>Frontend <code>public/</code> Specs</h3><p>Pure JSON: <code>create.html</code> (DOM spec) and <code>show/{index.html, index.js (ESTree), columns.json}</code> using <code>json-to-dom</code> v42 + <code>run-instructions</code> v25 (<code>table.bodyOnlyNoBase</code>).</p></section>
+      <section class="card"><h3>Standalone Versions</h3><p><code>src/v21/</code> has <code>0</code> imports from older <code>v16</code>–<code>v20</code> folders, so old versions can be archived safely.</p></section>
     </div>
     <h2>Start in two steps</h2>
     <pre><code>npm install json-api-builder-input</code></pre>
     <pre><code>import input from "json-api-builder-input";
 
-console.log(input.version);                    // "v20"
+console.log(input.version);                    // "v21"
 console.log(Object.keys(input.mappings));      // ["app", "routes", "endpoints", "create", ...]
 console.log(Object.keys(input.snippets.crud)); // ["import", "create", "read", "update", "delete", "createAndRedirect"]
 console.log(Object.keys(input.public));        // ["create.html", "show"]</code></pre>
