@@ -12,8 +12,8 @@
     <link href="./styles/index.css" rel="stylesheet">
 </head>
 
-<body>
-    <main class="container-fluid p-3 d-flex flex-column vh-100">
+<body class="d-flex flex-column">
+    <main class="container-fluid p-3 d-flex flex-column flex-grow-1 min-h-0">
         <div class="row g-3 flex-grow-1 min-h-0">
             <div class="col-6 d-flex min-h-0">
                 <div class="editor-card">
@@ -32,6 +32,10 @@
                     </div>
                     <div id="fullJsonEditorId" class="editor-host definitions-editor-host"
                         aria-label="Full index.json editor"></div>
+                    <footer class="editor-footer">
+                        <span id="sourceMetaId" class="editor-footer-label">Loading…</span>
+                        <span id="sourceCountsId" class="editor-footer-text"></span>
+                    </footer>
                 </div>
             </div>
             <div class="col-6 d-flex min-h-0">
@@ -45,17 +49,23 @@
                     </div>
                     <div id="resultJsonEditorId" class="editor-host definitions-editor-host"
                         aria-label="Matched JSON editor"></div>
+                    <footer class="editor-footer">
+                        <span id="resultMetaId" class="editor-footer-label">Matched JSON</span>
+                        <span id="resultCountsId" class="editor-footer-text">Waiting for JSONPath query…</span>
+                    </footer>
                 </div>
             </div>
         </div>
 
-        <footer class="d-flex flex-wrap justify-content-between gap-2 mt-3">
-            <a href="https://keshavsoft.github.io/json-api-builder-input/json/v8/index.json" target="_blank"
-                rel="noopener noreferrer" id="status" class="small text-secondary"
-                role="status">https://keshavsoft.github.io/json-api-builder-input/json/v18/index.json</a>
-            <span class="small text-secondary">Monaco is loaded once; each editor has its own instance and model.</span>
-        </footer>
     </main>
+
+    <footer class="page-footer">
+        <div class="page-footer-group">
+            <span class="page-footer-label">Source</span>
+            <a id="status" class="page-footer-link" target="_blank" rel="noopener noreferrer">Loading…</a>
+        </div>
+        <span class="page-footer-note">Monaco is loaded once; each editor has its own instance and model.</span>
+    </footer>
 
     <script>
         window.require = {

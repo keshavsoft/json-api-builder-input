@@ -1,5 +1,6 @@
 import { JSONPath } from "https://cdn.jsdelivr.net/npm/jsonpath-plus@10.3.0/+esm";
 import getSuggestions from "./suggestions.js";
+import { setSummaryText, showJsonSummary } from "../summary.js";
 
 let context = {};
 let activeIndex = -1;
@@ -121,6 +122,7 @@ const runQuery = ({ strict = true } = {}) => {
     const jsonPath = input.value.trim();
     if (!jsonPath) {
         setMatchBadge("enter path", "light");
+        setSummaryText("resultMetaId", "resultCountsId", "No JSONPath", "Enter a JSONPath expression to filter");
         return;
     }
 
@@ -129,6 +131,7 @@ const runQuery = ({ strict = true } = {}) => {
         fullJson = parseFullJson();
     } catch (err) {
         setMatchBadge("invalid json", "danger");
+        setSummaryText("resultMetaId", "resultCountsId", "Invalid JSON", "Check syntax in left editor");
         if (strict) {
             context.editors.resultJson.set(`Invalid JSON in left editor:\n${err.message}`);
         }
@@ -137,15 +140,18 @@ const runQuery = ({ strict = true } = {}) => {
 
     if (jsonPath.endsWith(".") || jsonPath.endsWith("[")) {
         setMatchBadge("choose key", "light");
+        setSummaryText("resultMetaId", "resultCountsId", "Incomplete JSONPath", "Choose a key or index to continue");
         return;
     }
 
     try {
         const matches = JSONPath({ path: jsonPath, json: fullJson });
         const output = matches.length === 1 ? matches[0] : matches;
+        const resultText = JSON.stringify(output, null, 2);
 
-        context.editors.resultJson.set(JSON.stringify(output, null, 2));
+        context.editors.resultJson.set(resultText);
         getSelectedPathEl().textContent = jsonPath;
+        showJsonSummary("resultMetaId", "resultCountsId", output, resultText);
 
         if (matches.length === 0) {
             setMatchBadge("0 matches", "warning");
@@ -156,6 +162,7 @@ const runQuery = ({ strict = true } = {}) => {
         }
     } catch (err) {
         setMatchBadge("invalid path", "danger");
+        setSummaryText("resultMetaId", "resultCountsId", "Invalid JSONPath", "Check query expression");
         if (strict) {
             context.editors.resultJson.set(`Invalid JSONPath:\n${err.message}`);
         }

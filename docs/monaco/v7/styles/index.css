@@ -204,6 +204,87 @@ body {
     background: #fbfcfe;
 }
 
+.editor-footer {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.15rem;
+    min-height: 3.1rem;
+    padding: 0.45rem 1rem;
+    border-top: 1px solid #edf0f4;
+    background: #fbfcfe;
+    color: #6b7280;
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.editor-footer-label {
+    color: #475569;
+    font-weight: 600;
+}
+
+.editor-footer-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.page-footer {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1.25rem;
+    padding: 0.6rem 1rem;
+    border-top: 1px solid #dce2ea;
+    background: #fff;
+    color: #64748b;
+    font-size: 0.78rem;
+}
+
+.page-footer-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.55rem;
+    min-width: 0;
+}
+
+.page-footer-label {
+    flex: 0 0 auto;
+    padding: 0.12rem 0.45rem;
+    border: 1px solid #e3eaf5;
+    border-radius: 999px;
+    background: #f5f8fd;
+    color: #475569;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.page-footer-link {
+    min-width: 0;
+    color: #1d4ed8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.page-footer-link:hover,
+.page-footer-link:focus-visible {
+    text-decoration: underline;
+}
+
+.page-footer-note {
+    color: #64748b;
+    font-size: 0.75rem;
+}
+
 @media (max-width: 575.98px) {
     .editor-controls {
         align-items: stretch;
