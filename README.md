@@ -1,6 +1,6 @@
 # json-api-builder-input
 
-[![npm version](https://img.shields.io/npm/v/json-api-builder-input.svg)](https://www.npmjs.com/package/json-api-builder-input)
+[![npm version](https://badge.fury.io/js/json-api-builder-input.svg)](https://www.npmjs.com/package/json-api-builder-input)
 [![node](https://img.shields.io/node/v/json-api-builder-input.svg)](https://nodejs.org/)
 [![GitHub Pages](https://img.shields.io/badge/docs-GitHub%20Pages-0f52ba)](https://keshavsoft.github.io/json-api-builder-input/)
 [![GitHub](https://img.shields.io/badge/repo-GitHub-181717)](https://github.com/keshavsoft/json-api-builder-input)
