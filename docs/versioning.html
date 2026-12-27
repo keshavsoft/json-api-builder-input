@@ -1,18 +1,66 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Versioning contract | json-api-builder-input</title><meta name="viewport" content="width=device-width, initial-scale=1"><style>
-:root{--ink:#182230;--muted:#617083;--line:#e4eaf0;--blue:#1769d2;--wash:#f4f8fc}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif;background:#fff}
-header{padding:18px max(24px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.brand{font-weight:750;font-size:19px;color:var(--blue);text-decoration:none}nav{display:flex;gap:18px;flex-wrap:wrap}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
-main{max-width:1040px;margin:0 auto;padding:52px 24px 80px}.eyebrow{color:var(--blue);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:12px}
-h1{font-size:clamp(36px,6vw,58px);line-height:1.08;letter-spacing:-.04em;margin:12px 0 18px}h2{font-size:27px;letter-spacing:-.02em;margin:42px 0 12px}h3{margin-top:28px}p{color:#39485a}.lead{font-size:20px;max-width:780px;color:var(--muted)}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 42px}.btn{display:inline-block;padding:11px 17px;border:1px solid var(--blue);border-radius:8px;font-weight:650}.primary{background:var(--blue);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0}.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}.card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted)}
-pre{overflow:auto;background:#101b2b;color:#e8f0fa;padding:20px;border-radius:10px;font-size:14px}code{background:var(--wash);padding:2px 5px;border-radius:4px}pre code{background:none;padding:0}
-table{width:100%;border-collapse:collapse;margin:20px 0}th,td{text-align:left;border:1px solid var(--line);padding:12px;vertical-align:top}th{background:var(--wash)}
-.callout{background:var(--wash);border-left:4px solid var(--blue);padding:16px 20px;border-radius:5px;margin:24px 0}
-footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted)}ul{padding-left:24px}
-</style></head><body><header><a class="brand" href="./index.html">json-api-builder-input</a><nav><a href="./index.html">Overview</a><a href="./usage.html">Usage</a><a href="./architecture.html">Architecture</a><a href="./versioning.html">Versioning</a><a href="https://www.npmjs.com/package/json-api-builder-input">npm ↗</a><a href="https://github.com/keshavsoft/json-api-builder-input">GitHub ↗</a></nav></header><main><div class="eyebrow">Documentation / Versioning</div><h1>Version contracts that stay predictable</h1><p class="lead">The public package currently supports V2 and V3. The package root resolves to V3.</p>
-<table><thead><tr><th>Contract</th><th>Import</th><th>Root default</th></tr></thead><tbody><tr><td>V2</td><td><code>json-api-builder-input/v2</code></td><td>No</td></tr><tr><td>V3</td><td><code>json-api-builder-input/v3</code> or package root</td><td>Yes</td></tr></tbody></table>
-<h2>Shared exports</h2><table><thead><tr><th>Export</th><th>Meaning</th></tr></thead><tbody><tr><td><code>version</code></td><td>Version identifier</td></tr><tr><td><code>inputRoot</code></td><td>Version directory</td></tr><tr><td><code>dataRoot</code></td><td>Version data directory</td></tr><tr><td><code>sourceOfTruthRoot</code></td><td>Source-of-truth directory</td></tr><tr><td><code>apiConfigPath</code></td><td>Path to api.json</td></tr><tr><td><code>treeConfigPath</code></td><td>Path to tree.json</td></tr><tr><td><code>openApiConfigPath</code></td><td>Path to openapi.json</td></tr></tbody></table>
-<h2>V3 additions</h2><ul><li><code>content.openapiJson</code> and <code>content.treeJson</code></li><li><code>templates.routesJson</code> and <code>templates.endPointsJson</code></li></ul>
-<h2>Adding a future version</h2><ol><li>Create a complete <code>src/vN/</code> directory.</li><li>Add its version entry module and public export.</li><li>Test every declared file and exported property.</li><li>Choose deliberately whether the package root should advance.</li><li>Preserve all existing public version contracts.</li></ol><p><a href="./index.html">← Back to overview</a></p></main><footer>KeshavSoft · MIT License · <a href="https://github.com/keshavsoft/json-api-builder-input">Source on GitHub</a></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Versioning Contract | json-api-builder-input (v20)</title>
+  <style>
+    :root { --ink:#182230; --muted:#526071; --line:#e2e8f0; --blue:#1d4ed8; --wash:#f1f5f9; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; background:#fff; }
+    header { padding:16px max(24px,calc((100% - 1120px)/2)); border-bottom:1px solid var(--line); display:flex; gap:20px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+    .brand { font-weight:800; font-size:18px; color:var(--blue); text-decoration:none; }
+    nav { display:flex; gap:16px; flex-wrap:wrap; font-size:14px; }
+    a { color:var(--blue); text-decoration:none; } a:hover { text-decoration:underline; }
+    main { max-width:1040px; margin:0 auto; padding:44px 24px 72px; }
+    .eyebrow { color:var(--blue); font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:12px; }
+    h1 { font-size:clamp(30px,5vw,44px); line-height:1.12; letter-spacing:-.03em; margin:10px 0 14px; }
+    h2 { font-size:23px; margin:34px 0 10px; }
+    p, li { color:#334155; }
+    .lead { font-size:18px; max-width:760px; color:var(--muted); }
+    table { width:100%; border-collapse:collapse; margin:18px 0; font-size:14.5px; }
+    th, td { text-align:left; border:1px solid var(--line); padding:10px 12px; vertical-align:top; }
+    th { background:var(--wash); }
+    code { background:var(--wash); padding:2px 5px; border-radius:4px; font-size:0.9em; }
+    footer { border-top:1px solid var(--line); padding:22px; text-align:center; color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./index.html">json-api-builder-input</a>
+    <nav>
+      <a href="./index.html">Overview</a>
+      <a href="./usage.html">Usage</a>
+      <a href="./architecture.html">Architecture</a>
+      <a href="./versioning.html" aria-current="page">Versioning</a>
+      <a href="./monaco/index.html">Monaco</a>
+      <a href="https://www.npmjs.com/package/json-api-builder-input" target="_blank" rel="noopener noreferrer">npm ↗</a>
+      <a href="https://github.com/keshavsoft/json-api-builder-input" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <div class="eyebrow">Documentation / Versioning</div>
+    <h1>Standalone versions that never break each other</h1>
+    <p class="lead">The package root currently exports <strong><code>v20</code> (<code>1.20.1</code>)</strong>. Every version folder stays self-contained so archiving older versions is always safe.</p>
+    <table>
+      <thead><tr><th>Version</th><th>Key milestone</th></tr></thead>
+      <tbody>
+        <tr><td><code>v16</code></td><td>Consolidated Hono templates, starter files, mappings, and rules.</td></tr>
+        <tr><td><code>v17</code></td><td>Added <code>snippets.routes.guidelines</code> for guideline-driven AST placement in <code>js-hook-file</code> v8.</td></tr>
+        <tr><td><code>v18</code></td><td>Added <code>snippets.crud.createAndRedirect.consume</code> and renamed default export to <code>createAndRedirect</code>.</td></tr>
+        <tr><td><code>v19</code></td><td>First standalone version with <code>public/create.json</code> (zero cross-version imports).</td></tr>
+        <tr><td><code>v20</code></td><td><strong>Current.</strong> Standalone; adds <code>public/show/</code> (<code>index.json</code>, <code>index.estree.json</code>, <code>columns.json</code>) and updates <code>createAndRedirect</code> redirect to <code>"show/index.html"</code>.</td></tr>
+      </tbody>
+    </table>
+    <h2>Rules for every new version</h2>
+    <ol>
+      <li>Copy the previous version into a complete, standalone <code>src/vN/</code> folder — zero <code>../v*</code> imports.</li>
+      <li>Bump <code>package.json</code> to <code>1.N.1</code> and point <code>src/index.js</code> to <code>./vN/index.js</code>.</li>
+      <li>Run <code>npm run build:json</code> to regenerate <code>docs/json/vN/index.json</code>.</li>
+      <li>Never mutate an already published version folder.</li>
+    </ol>
+    <p><a href="./index.html">← Back to overview</a></p>
+  </main>
+  <footer>KeshavSoft · MIT License · <a href="https://www.npmjs.com/package/json-api-builder-input" target="_blank" rel="noopener noreferrer">npm</a> · <a href="https://github.com/keshavsoft/json-api-builder-input" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
+</body>
+</html>

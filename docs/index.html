@@ -1,46 +1,76 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Versioned input assets | json-api-builder-input</title><meta name="viewport" content="width=device-width, initial-scale=1"><style>
-:root{--ink:#182230;--muted:#617083;--line:#e4eaf0;--blue:#1769d2;--wash:#f4f8fc}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif;background:#fff}
-header{padding:18px max(24px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.brand{font-weight:750;font-size:19px;color:var(--blue);text-decoration:none}nav{display:flex;gap:18px;flex-wrap:wrap}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
-main{max-width:1040px;margin:0 auto;padding:52px 24px 80px}.eyebrow{color:var(--blue);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:12px}
-h1{font-size:clamp(36px,6vw,58px);line-height:1.08;letter-spacing:-.04em;margin:12px 0 18px}h2{font-size:27px;letter-spacing:-.02em;margin:42px 0 12px}h3{margin-top:28px}p{color:#39485a}.lead{font-size:20px;max-width:780px;color:var(--muted)}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 42px}.btn{display:inline-block;padding:11px 17px;border:1px solid var(--blue);border-radius:8px;font-weight:650}.primary{background:var(--blue);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0}.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}.card h3{margin:0 0 8px}.card p{margin:0;color:var(--muted)}
-pre{overflow:auto;background:#101b2b;color:#e8f0fa;padding:20px;border-radius:10px;font-size:14px}code{background:var(--wash);padding:2px 5px;border-radius:4px}pre code{background:none;padding:0}
-table{width:100%;border-collapse:collapse;margin:20px 0}th,td{text-align:left;border:1px solid var(--line);padding:12px;vertical-align:top}th{background:var(--wash)}
-.callout{background:var(--wash);border-left:4px solid var(--blue);padding:16px 20px;border-radius:5px;margin:24px 0}
-footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted)}ul{padding-left:24px}
-</style></head><body><header><a class="brand" href="./index.html">json-api-builder-input</a><nav><a href="./index.html">Overview</a><a href="./usage.html">Usage</a><a href="./architecture.html">Architecture</a><a href="./versioning.html">Versioning</a><a href="./monaco/index.html">Monaco</a><a href="https://www.npmjs.com/package/json-api-builder-input">npm ↗</a><a href="https://github.com/keshavsoft/json-api-builder-input">GitHub ↗</a></nav></header><main><div class="eyebrow">KeshavSoft · JSON API Builder</div>
-<h1>Give your API builder a stable starting point.</h1>
-<p class="lead">A versioned home for the JSON configuration, sample data, source-of-truth definitions, and source templates consumed by the KeshavSoft JSON API Builder.</p>
-<div class="actions"><a class="btn primary" href="./usage.html">Get started</a><a class="btn" href="https://www.npmjs.com/package/json-api-builder-input">View on npm</a><a class="btn" href="https://github.com/keshavsoft/json-api-builder-input">Explore source</a></div>
-<div class="grid">
-<section class="card"><h3>01 · Organised inputs</h3><p>API configuration, data, source-of-truth JSON, and templates stay together inside each version.</p></section>
-<section class="card"><h3>02 · Clear contract</h3><p>Import one version object and use its exported paths and parsed content. No private cross-repository paths.</p></section>
-<section class="card"><h3>03 · Safe evolution</h3><p>V2 and V3 remain isolated. The package root currently selects V3.</p></section>
-</div>
-<h2>The role this package plays</h2>
-<p>The API Builder workflow is easier to maintain when its responsibilities are separated. This package owns the <strong>inputs</strong>; the builder owns <strong>generation</strong>; the application or runtime owns <strong>execution</strong>.</p>
-<pre><code>Application / orchestration
-          |
-          v
-     API builder       Creates generated output
-          |
-          v
- json-api-builder-input
-          |
-          +-- api.json
-          +-- data/
-          +-- source-of-truth/
-          +-- templates/</code></pre>
-<h2>Start in three steps</h2>
-<pre><code>npm install json-api-builder-input</code></pre>
-<pre><code>import input from "json-api-builder-input";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>json-api-builder-input (v20) | Versioned Pure JSON Input</title>
+  <style>
+    :root { --ink:#182230; --muted:#526071; --line:#e2e8f0; --blue:#1d4ed8; --wash:#f1f5f9; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; background:#fff; }
+    header { padding:16px max(24px,calc((100% - 1120px)/2)); border-bottom:1px solid var(--line); display:flex; gap:20px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+    .brand { font-weight:800; font-size:18px; color:var(--blue); text-decoration:none; }
+    nav { display:flex; gap:16px; flex-wrap:wrap; font-size:14px; }
+    a { color:var(--blue); text-decoration:none; } a:hover { text-decoration:underline; }
+    main { max-width:1040px; margin:0 auto; padding:44px 24px 72px; }
+    .eyebrow { color:var(--blue); font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:12px; }
+    h1 { font-size:clamp(30px,5vw,46px); line-height:1.12; letter-spacing:-.03em; margin:10px 0 14px; }
+    h2 { font-size:24px; margin:38px 0 12px; }
+    p { color:#334155; }
+    .lead { font-size:18px; max-width:760px; color:var(--muted); }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; margin:22px 0 34px; }
+    .btn { display:inline-block; padding:10px 16px; border:1px solid var(--blue); border-radius:8px; font-weight:650; }
+    .primary { background:var(--blue); color:#fff; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:20px 0; }
+    .card { border:1px solid var(--line); border-radius:12px; padding:18px; background:#fff; }
+    .card h3 { margin:0 0 6px; font-size:16px; }
+    .card p { margin:0; font-size:14px; color:var(--muted); }
+    pre { overflow:auto; background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:10px; font-size:13.5px; }
+    code { background:var(--wash); padding:2px 5px; border-radius:4px; font-size:0.9em; }
+    pre code { background:none; padding:0; color:inherit; }
+    .callout { background:var(--wash); border-left:4px solid var(--blue); padding:14px 18px; border-radius:5px; margin:22px 0; }
+    footer { border-top:1px solid var(--line); padding:22px; text-align:center; color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./index.html">json-api-builder-input</a>
+    <nav>
+      <a href="./index.html" aria-current="page">Overview</a>
+      <a href="./usage.html">Usage</a>
+      <a href="./architecture.html">Architecture</a>
+      <a href="./versioning.html">Versioning</a>
+      <a href="./monaco/index.html">Monaco</a>
+      <a href="https://www.npmjs.com/package/json-api-builder-input" target="_blank" rel="noopener noreferrer">npm ↗</a>
+      <a href="https://github.com/keshavsoft/json-api-builder-input" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <div class="eyebrow">KeshavSoft · JSON API Builder · v20 (1.20.1)</div>
+    <h1>Single Source of Truth for backend &amp; frontend JSON.</h1>
+    <p class="lead">Every template, AST hook snippet, guideline, starter file, mapping, rule, and <code>public/</code> UI spec lives in standalone <code>src/v20/</code> with zero cross-version imports.</p>
+    <div class="actions">
+      <a class="btn primary" href="./usage.html">Usage Guide</a>
+      <a class="btn" href="./architecture.html">Architecture</a>
+      <a class="btn" href="https://www.npmjs.com/package/json-api-builder-input" target="_blank" rel="noopener noreferrer">View on npm</a>
+      <a class="btn" href="https://github.com/keshavsoft/json-api-builder-input" target="_blank" rel="noopener noreferrer">Explore Source</a>
+    </div>
+    <div class="grid">
+      <section class="card"><h3>Backend Templates</h3><p>ESTree <code>Program</code> JSON for <code>app</code>, <code>routes</code>, <code>dataStore</code>, <code>handlers</code>, and <code>crud.hono</code> (including <code>createAndRedirect</code> redirecting to <code>show/index.html</code>).</p></section>
+      <section class="card"><h3>AST Hook Snippets</h3><p><code>crud.import</code>, <code>crud.*.consume</code> (including <code>createAndRedirect</code>), and <code>routes.guidelines</code> for zero-regex hooking.</p></section>
+      <section class="card"><h3>Frontend <code>public/</code> Specs</h3><p>Pure JSON: <code>create.html</code> (DOM spec) and <code>show/{index.html, index.js (ESTree), columns.json}</code>.</p></section>
+      <section class="card"><h3>Standalone Versions</h3><p><code>src/v20/</code> has <code>0</code> imports from older <code>v16</code>–<code>v19</code> folders, so old versions can be archived safely.</p></section>
+    </div>
+    <h2>Start in two steps</h2>
+    <pre><code>npm install json-api-builder-input</code></pre>
+    <pre><code>import input from "json-api-builder-input";
 
-console.log(input.version);       // "v3"
-console.log(input.apiConfigPath);
-console.log(input.treeConfigPath);
-console.log(input.openApiConfigPath);</code></pre>
-<p>Need a deeper walkthrough? Read the <a href="./usage.html">usage guide</a>, explore the <a href="./architecture.html">architecture</a>, or review the <a href="./versioning.html">versioning contract</a>.</p>
-<div class="callout"><strong>Important boundary:</strong> this package publishes input assets and their locations. It does not generate files, execute templates, or start an API server.</div></main><footer>KeshavSoft · MIT License · <a href="https://github.com/keshavsoft/json-api-builder-input">Source on GitHub</a></footer></body></html>
+console.log(input.version);                    // "v20"
+console.log(Object.keys(input.mappings));      // ["app", "routes", "endpoints", "create", ...]
+console.log(Object.keys(input.snippets.crud)); // ["import", "create", "read", "update", "delete", "createAndRedirect"]
+console.log(Object.keys(input.public));        // ["create.html", "show"]</code></pre>
+    <div class="callout"><strong>Strict boundary:</strong> this package publishes pure data and JSON specs only. Separate CLIs handle scaffolding (<a href="https://www.npmjs.com/package/json-api-builder-init" target="_blank" rel="noopener noreferrer">init</a>), CRUD placement (<a href="https://www.npmjs.com/package/json-api-builder-templates-app-crud" target="_blank" rel="noopener noreferrer">templates-app-crud</a>), hooking (<a href="https://www.npmjs.com/package/js-hook-file" target="_blank" rel="noopener noreferrer">js-hook-file</a>), and frontend compilation (<a href="https://www.npmjs.com/package/json-api-builder-templates-public" target="_blank" rel="noopener noreferrer">templates-public</a>).</div>
+  </main>
+  <footer>KeshavSoft · MIT License · <a href="https://www.npmjs.com/package/json-api-builder-input" target="_blank" rel="noopener noreferrer">npm</a> · <a href="https://github.com/keshavsoft/json-api-builder-input" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
+</body>
+</html>
