@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>V8 · indexJson Explorer</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+    <link href="./styles/index.css" rel="stylesheet">
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="app-brand">
+            <span class="app-title">indexJson Viewer</span>
+            <span id="versionBadgeId" class="version-badge" hidden></span>
+        </div>
+
+        <div class="header-search">
+            <input id="explorerSearchId" class="form-control form-control-sm" type="search"
+                placeholder="Search sections or keys…"
+                aria-label="Search sections or keys" autocomplete="off" spellcheck="false">
+            <span id="searchCountId" class="search-count" hidden aria-live="polite"></span>
+            <button id="clearSearchButtonId" class="clear-search-btn" type="button" hidden
+                aria-label="Clear search">&times;</button>
+        </div>
+
+        <div class="header-jsonpath">
+            <label for="jsonPathInputId" class="header-field-label">JSONPath</label>
+            <div class="jsonpath-combobox">
+                <input id="jsonPathInputId" class="form-control form-control-sm" type="text"
+                    value="$.public" placeholder="e.g. $.public"
+                    aria-label="JSONPath expression" role="combobox" aria-autocomplete="list"
+                    aria-expanded="false" aria-controls="jsonPathSuggestionsId" autocomplete="off"
+                    spellcheck="false">
+                <ul id="jsonPathSuggestionsId" class="jsonpath-suggestions" role="listbox" hidden></ul>
+            </div>
+            <button id="queryJsonPathButtonId" class="btn btn-primary btn-sm text-nowrap"
+                type="button">show</button>
+        </div>
+    </header>
+
+    <main class="workspace-main">
+        <div class="workspace-grid">
+            <section class="editor-card" aria-label="Root sections">
+                <div class="editor-controls">
+                    <span class="pane-label">Sections</span>
+                    <div class="view-toggle ms-auto" role="group" aria-label="Source view mode">
+                        <button id="viewMapButtonId" class="view-toggle-btn is-active" type="button"
+                            aria-pressed="true">Cards</button>
+                        <button id="viewRawButtonId" class="view-toggle-btn" type="button"
+                            aria-pressed="false">Raw JSON</button>
+                    </div>
+                </div>
+                <div id="explorerPanelId" class="cards-panel" role="region"
+                    aria-label="indexJson root section cards"></div>
+                <div id="fullJsonEditorId" class="editor-host definitions-editor-host"
+                    aria-label="Full index.json editor" hidden></div>
+                <footer class="editor-footer">
+                    <span id="sourceMetaId" class="editor-footer-label">Loading…</span>
+                    <span id="sourceCountsId" class="editor-footer-text"></span>
+                </footer>
+            </section>
+
+            <section class="editor-card" aria-label="Selected JSON inspector">
+                <div class="editor-controls">
+                    <span class="pane-label selected-path" id="selectedPathId">matched json</span>
+                    <span id="matchCountId" class="badge rounded-pill text-bg-light border match-count-badge"
+                        aria-live="polite"></span>
+                    <button id="copyResultButtonId" class="btn btn-success btn-sm text-nowrap ms-auto"
+                        type="button">Copy JSON</button>
+                </div>
+                <div id="resultJsonEditorId" class="editor-host definitions-editor-host"
+                    aria-label="Matched JSON editor"></div>
+                <footer class="editor-footer">
+                    <span id="resultMetaId" class="editor-footer-label">Matched JSON</span>
+                    <span id="resultCountsId" class="editor-footer-text">Waiting for JSONPath query…</span>
+                </footer>
+            </section>
+        </div>
+    </main>
+
+    <footer class="page-footer">
+        <div class="page-footer-group">
+            <span class="page-footer-label">Source</span>
+            <a id="status" class="page-footer-link" target="_blank" rel="noopener noreferrer">Loading…</a>
+        </div>
+        <span class="page-footer-note">Monaco is loaded once; raw source editor loads on demand.</span>
+    </footer>
+
+    <script>
+        window.require = {
+            paths: {
+                vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs'
+            }
+        };
+        window.MonacoEnvironment = {
+            getWorkerUrl: function () {
+                const workerMain = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js';
+                const workerSource = "self.MonacoEnvironment = { baseUrl: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/' }; importScripts('" + workerMain + "');";
+                return 'data:text/javascript;charset=utf-8,' + encodeURIComponent(workerSource);
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+
+    <script type="module" src="https://keshavsoft.github.io/dom-primitive-bindings/dist/v8/min.js"></script>
+
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>
