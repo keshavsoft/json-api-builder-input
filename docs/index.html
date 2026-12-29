@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>json-api-builder-input (v21) | Versioned Pure JSON Input</title>
+  <title>json-api-builder-input (v24) | Versioned Pure JSON Input</title>
   <style>
     :root { --ink:#182230; --muted:#526071; --line:#e2e8f0; --blue:#1d4ed8; --wash:#f1f5f9; }
     * { box-sizing:border-box; }
@@ -46,9 +46,9 @@
     </nav>
   </header>
   <main>
-    <div class="eyebrow">KeshavSoft · JSON API Builder · v21 (1.21.1)</div>
-    <h1>Single Source of Truth for backend &amp; frontend JSON.</h1>
-    <p class="lead">Every template, AST hook snippet, guideline, starter file, mapping, rule, and <code>public/</code> UI spec lives in standalone <code>src/v21/</code> with zero cross-version imports.</p>
+    <div class="eyebrow">KeshavSoft · JSON API Builder · v24 (1.24.1)</div>
+    <h1>Single Source of Truth for <code>hono</code> &amp; <code>node:http</code> JSON.</h1>
+    <p class="lead">Every template, AST hook snippet, guideline, starter file, declarative runner <code>steps/</code> list, mapping, rule, and <code>public/</code> UI spec lives in standalone <code>src/v24/</code> split cleanly into <code>{ hono, node }</code>.</p>
     <div class="actions">
       <a class="btn primary" href="./usage.html">Usage Guide</a>
       <a class="btn" href="./architecture.html">Architecture</a>
@@ -71,6 +71,6 @@ console.log(Object.keys(input.snippets.crud)); // ["import", "create", "read", "
 console.log(Object.keys(input.public));        // ["create.html", "show"]</code></pre>
     <div class="callout"><strong>Strict boundary:</strong> this package publishes pure data and JSON specs only. Separate CLIs handle scaffolding (<a href="https://www.npmjs.com/package/json-api-builder-init" target="_blank" rel="noopener noreferrer">init</a>), CRUD placement (<a href="https://www.npmjs.com/package/json-api-builder-templates-app-crud" target="_blank" rel="noopener noreferrer">templates-app-crud</a>), hooking (<a href="https://www.npmjs.com/package/js-hook-file" target="_blank" rel="noopener noreferrer">js-hook-file</a>), and frontend compilation (<a href="https://www.npmjs.com/package/json-api-builder-templates-public" target="_blank" rel="noopener noreferrer">templates-public</a>).</div>
   </main>
-  <footer>KeshavSoft · MIT License · <a href="https://www.npmjs.com/package/json-api-builder-input" target="_blank" rel="noopener noreferrer">npm</a> · <a href="https://github.com/keshavsoft/json-api-builder-input" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
+  <footer>KeshavSoft · MIT License · <a href="https://keshavsoft.github.io/json-api-builder-input/" target="_blank" rel="noopener noreferrer">Docs</a> · <a href="https://www.npmjs.com/package/json-api-builder-input" target="_blank" rel="noopener noreferrer">npm</a> · <a href="https://github.com/keshavsoft/json-api-builder-input" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
 </body>
 </html>
