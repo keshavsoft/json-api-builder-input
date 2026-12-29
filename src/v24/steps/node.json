@@ -1,0 +1,26 @@
+[
+  {
+    "id": "init",
+    "label": "Initialize zero-dep node:http boilerplate (no public/)",
+    "command": "npx",
+    "args": ["--yes", "json-api-builder-init@latest", "--runtime", "node"]
+  },
+  {
+    "id": "crud",
+    "label": "Place node:http CRUD handler templates",
+    "command": "npx",
+    "args": ["--yes", "json-api-builder-templates-app-crud@latest", "--runtime", "node"]
+  },
+  {
+    "id": "hook",
+    "label": "Auto-hook all present files -> app.js",
+    "command": "npx",
+    "args": ["--yes", "js-hook-files@latest"]
+  },
+  {
+    "id": "public",
+    "label": "Generate public/ UI from JSON specs",
+    "command": "npx",
+    "args": ["--yes", "json-api-builder-templates-public@latest"]
+  }
+]

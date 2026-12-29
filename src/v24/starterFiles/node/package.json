@@ -1,0 +1,9 @@
+{
+  "name": "my-node-json-api",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env app.js"
+  },
+  "dependencies": {}
+}

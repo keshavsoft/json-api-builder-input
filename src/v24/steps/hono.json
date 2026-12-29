@@ -1,0 +1,32 @@
+[
+  {
+    "id": "init",
+    "label": "Initialize Hono backend boilerplate (no public/)",
+    "command": "npx",
+    "args": ["--yes", "json-api-builder-init@latest", "--runtime", "hono"]
+  },
+  {
+    "id": "crud",
+    "label": "Place Hono CRUD handler templates",
+    "command": "npx",
+    "args": ["--yes", "json-api-builder-templates-app-crud@latest", "--runtime", "hono"]
+  },
+  {
+    "id": "hook",
+    "label": "Auto-hook all present files -> app.js",
+    "command": "npx",
+    "args": ["--yes", "js-hook-files@latest"]
+  },
+  {
+    "id": "public",
+    "label": "Generate public/ UI from JSON specs",
+    "command": "npx",
+    "args": ["--yes", "json-api-builder-templates-public@latest"]
+  },
+  {
+    "id": "install",
+    "label": "Install runtime dependencies",
+    "command": "npm",
+    "args": ["install"]
+  }
+]
